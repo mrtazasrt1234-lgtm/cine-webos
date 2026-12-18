@@ -13,4 +13,4 @@ IPK="$ROOT/dist/com.cinechan.cine_${VER}_arm.ipk"
 [ -f "$IPK" ] || { echo "no $IPK"; exit 1; }
 git -C "$ROOT" add pkg/appinfo.json && git -C "$ROOT" commit -q -m "Cine $VER" || true
 git -C "$ROOT" push -q
-gh release create "v$VER" "$IPK" --repo "$(git -C "$ROOT" remote get-url origin)" --title "Cine $VER" --notes "$NOTES"
+(cd "$ROOT" && gh release create "v$VER" "$IPK" --title "Cine $VER" --notes "$NOTES")
