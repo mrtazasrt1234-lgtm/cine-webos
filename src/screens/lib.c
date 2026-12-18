@@ -24,7 +24,7 @@
 #include <time.h>
 #include <stddef.h>
 
-#define NF 7
+#define NF 8 /* (Cine: and Watch History, last) */
 #define NB (NF + 1)          /* the categories, then the sort */
 #define COLS 5
 #define REM_MAX 200 /* a title taken out fades where it was in a grid of up to this many (the grid as it was is copied to find it); a longer one simply closes up */
@@ -37,13 +37,13 @@
 #define ROW0_Y (GRID_TOP + 36)
 #define RAIL_X 48.0f
 #define RAIL_Y 410.0f
-static const char *F_LB[NF] = { "All", "Movies", "Series", "Collections", "In progress", "Watched", "Not watched" }; /* (what it holds first, then how far it is watched) */
-static const char *F_IC[NF] = { "lib_all", "lib_movie", "lib_series", "lib_coll", "lib_prog", "lib_seen", "lib_new" };
+static const char *F_LB[NF] = { "All", "Movies", "Series", "Collections", "In progress", "Watched", "Not watched", "Watch History" }; /* (what it holds first, then how far it is watched) */
+static const char *F_IC[NF] = { "lib_all", "lib_movie", "lib_series", "lib_coll", "lib_prog", "lib_seen", "lib_new", "st_clock" };
 #define F_COLL 3 /* the collections the Library's films are in, one poster each */
 static const char *S_KEY[4] = { "added", "watched", "az", "year" };
 static const char *S_LB[4] = { "Recently added", "Recently watched", "A\xe2\x80\x93Z", "Newest" };
 
-typedef struct { Item it; int year, cw, done; double added, seen; float pct, left; char poster[512]; char ckey[24]; int nIn, nAll, det; } LibIt; /* ckey: a collection's card (nIn: its films in the Library; det: its own pictures and words in) */ /* poster: the address the card draws */
+typedef struct { Item it; int year, cw, done, hist, histOnly, hrank; double added, seen; /* hist: in Cinemana's Watch History (In progress); histOnly: there alone, not in the Library */ float pct, left; char poster[512]; char ckey[24]; int nIn, nAll, det; } LibIt; /* ckey: a collection's card (nIn: its films in the Library; det: its own pictures and words in) */ /* poster: the address the card draws */
 /* the head's words: its facts (they can come a moment later than the title, then they crossfade in place); mp and
    lftW: the meta line and the time left, measured when the facts are made */
 typedef struct { int left; float pct; char meta[200], gen[200], bits[120], lft[80], desc[1024]; int measured; float lftW; MetaParts mp; } Facts;
@@ -72,7 +72,7 @@ static double iso_ms(const cJSON *v) {
 }
 static void load(void) {
   free(L.all); L.all = NULL; L.nall = L.nreal = L.capall = 0; L.collVer = 0; cJSON *lib = store_node("lib"); if (!cJSON_IsObject(lib)) return;
-  int cap = cJSON_GetArraySize(lib); if (!cap) return; L.capall = cap * 2; L.all = calloc((size_t)L.capall, sizeof *L.all); /* (room for a collection card per film at most) */
+  const cJSON *hl = store_node("cineHist"); int cap = cJSON_GetArraySize(lib) + (cJSON_IsArray(hl) ? cJSON_GetArraySize(hl) : 0); if (!cap) return; L.capall = cap * 2; L.all = calloc((size_t)L.capall, sizeof *L.all); /* (room for a collection card per film at most) */
   const cJSON *x; cJSON_ArrayForEach(x, lib) {
     if (js_bool(x, "removed", 0) || !js_str(x, "name", "")[0]) continue;
     LibIt *o = &L.all[L.nall++]; Item *it = &o->it; const cJSON *st = js_obj(x, "state");
@@ -87,6 +87,18 @@ static void load(void) {
     o->done = lib_item_watched(it);
     sb_poster_of(it, o->poster, sizeof o->poster);
   }
+  /* Cine: the account's Watch History, newest first, for its own tab (a title the Library already holds: that card, marked) */
+  static int hs[8192]; memset(hs, -1, sizeof hs); /* (the Library's ids by hash: 1500 favorites against 1700 history titles without a slow scan) */
+  for (int i = 0; i < L.nall && i < 6000; i++) { unsigned h = 2166136261u; /* (6000: the table never full) */ for (const char *c = L.all[i].it.id; *c; c++) h = (h ^ (unsigned char)*c) * 16777619u; h &= 8191; while (hs[h] >= 0) h = (h + 1) & 8191; hs[h] = i; }
+  int k = 0; double base = (double)time(NULL) * 1000 - 86400000.0; /* (after anything watched here: a day back, then one second apart) */
+  if (cJSON_IsArray(hl)) cJSON_ArrayForEach(x, hl) { const char *id = js_str(x, "id", ""); if (!*id || L.nall >= L.capall) continue; int dup = 0;
+    { unsigned h = 2166136261u; for (const char *c = id; *c; c++) h = (h ^ (unsigned char)*c) * 16777619u; h &= 8191; for (; hs[h] >= 0; h = (h + 1) & 8191) if (!strcmp(L.all[hs[h]].it.id, id)) { L.all[hs[h]].hist = 1; L.all[hs[h]].hrank = k + 1; dup = 1; break; } }
+    k++; if (dup) continue;
+    LibIt *o = &L.all[L.nall++]; memset(o, 0, sizeof *o); Item *it = &o->it; o->hist = o->histOnly = 1; o->hrank = k;
+    snprintf(it->id, sizeof it->id, "%s", id); snprintf(it->type, sizeof it->type, "%s", !strcmp(js_str(x, "type", ""), "series") ? "series" : "movie"); snprintf(it->videoId, sizeof it->videoId, "%s", id);
+    snprintf(it->name, sizeof it->name, "%s", js_str(x, "name", "")); snprintf(it->poster, sizeof it->poster, "%s", js_str(x, "poster", ""));
+    snprintf(it->background, sizeof it->background, "%s", js_str(x, "background", "")); snprintf(it->logo, sizeof it->logo, "%s", js_str(x, "logo", ""));
+    o->year = atoi(js_str(x, "releaseInfo", "")); o->added = o->seen = base - k * 1000.0; sb_poster_of(it, o->poster, sizeof o->poster); }
   L.nreal = L.nall;
 }
 /* the collections the Library's films and shows are in: one card each, its titles kept in the Library counted. A card
@@ -110,6 +122,7 @@ static int coll_cards(void) {
 }
 static int pass(const LibIt *o, int f) {
   if (o->ckey[0] || f == F_COLL) return o->ckey[0] && f == F_COLL; /* (a collection's card: under Collections only) */
+  if (f == 7) return o->hist; if (o->histOnly) return 0; /* (Cine: the Watch History tab: the account's, in its order; those titles nowhere else) */
   switch (f) { case 0: return 1; case 1: return !strcmp(o->it.type, "movie"); case 2: return !strcmp(o->it.type, "series");
     case 4: return o->cw; case 5: return o->done; default: return !o->done && !o->cw; } /* (3: Collections, above) */
 }
@@ -117,6 +130,7 @@ static int sort_key(void) { const char *s = store_get("libSort", "added"); for (
 static int g_sk;
 static int cmp(const void *a, const void *b) {
   const LibIt *x = &L.all[*(const int *)a], *y = &L.all[*(const int *)b]; double d;
+  if (L.tab == 7 && x->hrank != y->hrank) return x->hrank - y->hrank; /* Cine: Watch History in its own order, the newest first */
   if (g_sk == 2) return strcasecmp(x->it.name, y->it.name);
   if (g_sk == 3 && y->year != x->year) return y->year - x->year;
   if (g_sk == 1 && (d = y->seen - x->seen) != 0) return d > 0 ? 1 : -1;

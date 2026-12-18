@@ -105,7 +105,7 @@ void sb_finish_login(const char *ak, SbCb cb, void *ud) {
   CbBox *x = calloc(1, sizeof *x); x->cb = cb; x->ud = ud;
   net_post_hdr_t(CINE_ACCT "userinfo/", "", NULL, h, 20000, on_user, x);
 }
-void sb_logout(void) { store_remove("cineRefresh"); store_remove("cineFullSync"); cine_set_tokens("", ""); sb_forget_local(); } /* (Cinemana keeps no session to end: the tokens go) */
+void sb_logout(void) { store_remove("cineRefresh"); store_remove("cineFullSync"); store_remove("cineHist"); cine_set_tokens("", ""); sb_forget_local(); } /* (Cinemana keeps no session to end: the tokens go) */
 static unsigned adGen; static int adGenOk; /* (see addon_gen) */
 void sb_forget_local(void) { profiles_account_leave(); /* (this account's profiles parked under its id, main in use: what follows is main's and the account's) */ if (scrobble_state() != TRAKT_OFF) scrobble_unlink(); tw_forget(); traktrows_forget(); store_remove("notifs"); /* (another account's new episodes and Trakt rows never show to the next one) */ /* (Trakt goes with the account: connected under it, never left for the next one) */ store_remove("authKey"); store_remove("user"); store_remove("addons"); store_remove("lib"); store_remove("streams"); store_flush(); lib_invalidate(); adGenOk = 0; }
 /* addons */
@@ -978,6 +978,18 @@ typedef struct { void (*cb)(int, void *); void *ud; int changed; char (*ids)[SB_
 /* Cine: the Library from the account's Favorites (core/cine.c: "library.json"): each one in the Library ("cineFav"), and one
    taken out of Favorites elsewhere taken out here too. What the TV keeps of each (where it was left) stays as it is */
 static int pullFull; /* the last pull read every page (removals elsewhere only then: a quick one sees the newest) */
+/* the account's Watch History, newest first, for the Library's In progress ("cineHist": id, type, name, pictures, year):
+   every page with the full pull, else the newest pages put in front of what was kept */
+static void on_cine_hist(int st, const unsigned char *b, size_t n, void *ud) {
+  (void)n; int full = (int)(intptr_t)ud; cJSON *j = st == 200 ? net_json(b) : NULL; const cJSON *ms = js_arr(j, "metas"), *m;
+  if (!ms) { fprintf(stderr, "[lib] history: no answer (%d)\n", st); net_json_free(j); return; }
+  cJSON *out = cJSON_CreateArray(), *seen = cJSON_CreateObject();
+  cJSON_ArrayForEach(m, ms) { const char *id = js_str(m, "id", NULL); if (!id || cJSON_GetObjectItemCaseSensitive(seen, id)) continue; cJSON_AddTrueToObject(seen, id);
+    cJSON *h = cJSON_CreateObject(); const char *k[] = { "id", "type", "name", "poster", "background", "logo", "releaseInfo" };
+    for (int i = 0; i < 7; i++) cJSON_AddStringToObject(h, k[i], js_str(m, k[i], "")); cJSON_AddItemToArray(out, h); }
+  const cJSON *old = store_node("cineHist"), *x; if (!full && cJSON_IsArray(old)) cJSON_ArrayForEach(x, old) { const char *id = js_str(x, "id", NULL); if (id && !cJSON_GetObjectItemCaseSensitive(seen, id)) { cJSON_AddTrueToObject(seen, id); cJSON_AddItemToArray(out, cJSON_Duplicate(x, 1)); } }
+  fprintf(stderr, "[lib] history: %d titles%s\n", cJSON_GetArraySize(out), full ? "" : " (the newest asked)");
+  store_set_node("cineHist", out); store_flush(); cJSON_Delete(seen); net_json_free(j); libVer++; }
 static void on_cine_lib(int st, const unsigned char *b, size_t n, void *ud) {
   (void)n; PullReq *r = ud; libSyncing = 0; cJSON *j = st == 200 ? net_json(b) : NULL; const cJSON *ms = js_arr(j, "metas"), *m; int changed = 0, got = 0;
   if (ms) { cJSON *in = cJSON_CreateObject(); /* shortcut: the profile in use's library (lib_arr), the account's own when no extra profile is on */
@@ -990,7 +1002,8 @@ static void on_cine_lib(int st, const unsigned char *b, size_t n, void *ud) {
     cJSON_Delete(in); if (changed) store_flush();
     fprintf(stderr, "[lib] sync: %d favorites on the Cinemana account%s\n", got, changed ? ", the Library changed" : ""); }
   else fprintf(stderr, "[lib] sync: the Cinemana account did not answer (%d)\n", st);
-  net_json_free(j); if (r->cb) r->cb(changed, r->ud); free(r);
+  net_json_free(j); if (ms) net_get(pullFull ? CINE_BASE "/history.json" : CINE_BASE "/history.json?pages=3", on_cine_hist, (void *)(intptr_t)pullFull); /* then the Watch History */
+  if (r->cb) r->cb(changed, r->ud); free(r);
 }
 void sb_pull_library(void (*cb)(int, void *), void *ud) {
   if (!sb_auth_key() || libSyncing) { if (cb) cb(0, ud); return; }

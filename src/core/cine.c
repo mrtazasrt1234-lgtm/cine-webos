@@ -309,6 +309,9 @@ unsigned char *cine_answer(const char *url, size_t *len, int *status) {
     char q[64] = "", sv[8], ev[8]; if (strchr(p, '?')) snprintf(q, sizeof q, "%s", strchr(p, '?') + 1); extra_get(q, "s", sv, sizeof sv); extra_get(q, "e", ev, sizeof ev);
     unsigned char *f = ss_file(p + 4, atoi(sv), atoi(ev), len); if (f) { *status = 200; return f; } *status = 404; return NULL; }
   else if (!strncmp(p, "/ossubs/", 8)) { char ty[16] = "", vid[200] = "", d[200]; sscanf(p + 8, "%15[^/]/%199[^.]", ty, vid); dec(vid, d, sizeof d); o = os_subs(ty, d); }
+  else if (!strncmp(p, "/history.json", 13)) { /* the account's Watch History (kind 1), every page or the newest ?pages=N: the Library's In progress */
+    char q[32] = "", pv[8] = ""; if (strchr(p, '?')) snprintf(q, sizeof q, "%s", strchr(p, '?') + 1); extra_get(q, "pages", pv, sizeof pv);
+    if (signed_in()) { cJSON *j = uget_all(1, 0, *pv ? atoi(pv) : 600); o = metas_from(j); cJSON_Delete(j); } }
   else if (!strncmp(p, "/user/", 6)) { /* /user/add|remove?kind=K&id=NB: one change to the account's lists */
     char kind[8], nb[32], q[200], form[96]; snprintf(q, sizeof q, "%s", strchr(p, '?') ? strchr(p, '?') + 1 : ""); extra_get(q, "kind", kind, sizeof kind); extra_get(q, "id", nb, sizeof nb);
     snprintf(form, sizeof form, "kind=%s&videoId=%s", kind, nb_of(nb)); cJSON *j = *kind && *nb ? uget(!strncmp(p + 6, "add", 3) ? "addToHistory" : "removeFromHistory", form) : NULL;
