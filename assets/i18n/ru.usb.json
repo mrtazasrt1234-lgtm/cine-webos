@@ -1,0 +1,15 @@
+{
+  "USB drive found: use it for torrents?": "Найден USB-накопитель: использовать для торрентов?",
+  "Cache torrents on USB": "Кэш торрентов на USB",
+  "No drive": "Нет накопителя",
+  "Plug in a USB drive to keep torrents on it": "Подключите USB-накопитель, чтобы хранить на нём торренты",
+  "USB drive": "USB-накопитель",
+  "{n} GB free": "Свободно {n} ГБ",
+  "Faster seeks and less memory used": "Быстрая перемотка и меньше расход памяти",
+  "USB drive found": "Найден USB-накопитель",
+  "Set up": "Настроить",
+  "Restart the TV for USB": "Перезапустите ТВ для USB",
+  "Why": "Почему",
+  "USB not available": "USB недоступен",
+  "This TV doesn't give apps its USB drives, even after a restart": "ТВ не предоставляет приложениям свои USB-накопители, даже после перезапуска"
+}

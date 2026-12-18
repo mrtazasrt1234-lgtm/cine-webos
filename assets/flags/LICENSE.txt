@@ -1,0 +1,4 @@
+Flag pictures: Twemoji 14.0.2, Copyright 2020 Twitter, Inc and other contributors.
+https://github.com/twitter/twemoji
+Graphics licensed under CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Files renamed to their two-letter region code (GB.png for the flag of the United Kingdom); otherwise unchanged.

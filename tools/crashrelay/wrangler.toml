@@ -1,0 +1,34 @@
+# The crash relay (worker.js). Setup: README.md in this folder.
+name = "stremio-origin-crash"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "PUT-THE-KV-NAMESPACE-ID-HERE" # (your own; keep the filled-in copy out of the repo)
+
+# a few reports a minute from one address (Cloudflare's rate-limit binding, free)
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
+# playback summaries (POST /m): Workers Analytics Engine (free: 100,000 data points a day, never touches KV) and a ceiling for all of them
+[[analytics_engine_datasets]]
+binding = "MET"
+dataset = "stremio_origin_playback"
+
+[[ratelimits]]
+name = "RLM"
+namespace_id = "1002"
+simple = { limit = 15, period = 60 }   # 15 summaries a minute at most (evening peaks of a day of about 5000 fit), 21,600 a day only in a flood
+
+[vars]
+DAILY_MAX = "250"          # crash reports kept a day in all (3 KV writes each)
+PLATFORM_DAILY_MAX = "60"  # of those, for one platform
+LOGS_DAILY_MAX = "100"     # Share logs a day in all (2 writes each): 250 x 3 + 100 x 2 = 950, inside the free 1000
+PLATFORM_LOGS_MAX = "30"   # of those, for one platform
+PER_SIG_FULL = "3"         # full reports a day for one crash signature on one platform and version; the rest only counted
+STOP_VERSIONS = ""         # "1.1.3" (every platform) or "webos:1.1.3": told to stop sending
+METRICS_OFF = ""      # "1" switches /m off (answers 204: the apps drop their summaries)

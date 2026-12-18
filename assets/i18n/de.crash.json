@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine wurde unerwartet beendet",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Absturzberichte automatisch senden? Nur, was zum Absturz führte, verschlüsselt, sodass nur der Entwickler sie lesen kann, und nach 30 Tagen gelöscht.",
+ "Send reports": "Berichte senden",
+ "Not now": "Nicht jetzt",
+ "Never ask again": "Nie wieder fragen",
+ "Send crash reports": "Absturzberichte senden"
+}

@@ -1,0 +1,15 @@
+{
+  "USB drive found: use it for torrents?": "Unità USB trovata: usarla per i torrent?",
+  "Cache torrents on USB": "Cache dei torrent su USB",
+  "No drive": "Nessuna unità",
+  "Plug in a USB drive to keep torrents on it": "Collega un’unità USB per tenerci i torrent",
+  "USB drive": "Unità USB",
+  "{n} GB free": "{n} GB liberi",
+  "Faster seeks and less memory used": "Salti più rapidi e meno memoria usata",
+  "USB drive found": "Unità USB trovata",
+  "Set up": "Configura",
+  "Restart the TV for USB": "Riavvia la TV per l’USB",
+  "Why": "Perché",
+  "USB not available": "USB non disponibile",
+  "This TV doesn't give apps its USB drives, even after a restart": "Questa TV non dà alle app le sue unità USB, nemmeno dopo un riavvio"
+}

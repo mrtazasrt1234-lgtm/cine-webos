@@ -1,0 +1,22 @@
+{
+  "Close": "Bezárás",
+  "Log code": "Kód naplózása",
+  "Crashes": "Összeomlások",
+  "Won’t play": "Nem indul el",
+  "Buffering or slow": "Pufferelés vagy lassúság",
+  "Subtitles or audio": "Feliratok vagy hang",
+  "Picture": "Kép",
+  "Phone or cast": "Telefon vagy cast",
+  "Menus or navigation": "Menük vagy navigáció",
+  "Something else": "Valami más",
+  "Type": "Írás",
+  "Send": "Küldés",
+  "Sent to the developer": "Elküldve a fejlesztőnek",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Köszönjük. Ha a Discordon vagy a GitHub issues-ban keres minket, említse ezt az azonosítót.",
+  "Sending your logs to the developer": "Naplók küldése a fejlesztőnek",
+  "Add a note (optional)": "Megjegyzés hozzáadása (nem kötelező)",
+  "Reference": "Azonosító",
+  "Scan to describe it on GitHub": "Olvassa be a GitHubon való leíráshoz",
+  "Share logs with the developer": "Naplók megosztása a fejlesztővel",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Mi történt? A naplók lezárva jutnak a fejlesztőhöz, csak ő tudja megnyitni őket."
+}

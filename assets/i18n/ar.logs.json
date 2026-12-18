@@ -1,0 +1,22 @@
+{
+  "Log code": "رمز السجل",
+  "Close": "إغلاق",
+  "Crashes": "تعطّل",
+  "Won’t play": "لا يعمل",
+  "Buffering or slow": "تقطّع أو بطء",
+  "Subtitles or audio": "الترجمة أو الصوت",
+  "Picture": "الصورة",
+  "Phone or cast": "الهاتف أو البث",
+  "Menus or navigation": "القوائم أو التنقل",
+  "Something else": "شيء آخر",
+  "Type": "اكتب",
+  "Send": "إرسال",
+  "Sent to the developer": "أُرسلت إلى المطوّر",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "شكرًا. إذا تواصلت معنا عبر Discord أو في مشكلات GitHub، فاذكر هذا المرجع.",
+  "Sending your logs to the developer": "جارٍ إرسال السجلات إلى المطوّر",
+  "Add a note (optional)": "أضف ملاحظة (اختياري)",
+  "Reference": "المرجع",
+  "Scan to describe it on GitHub": "امسح الرمز لوصفها على GitHub",
+  "Share logs with the developer": "مشاركة السجلات مع المطوّر",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "ما الذي حدث؟ تُرسل سجلاتك إلى المطوّر مختومة، ولا يستطيع فتحها سواه."
+}

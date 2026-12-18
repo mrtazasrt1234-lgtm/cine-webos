@@ -1,0 +1,22 @@
+{
+  "Log code": "Κωδικός καταγραφής",
+  "Close": "Κλείσιμο",
+  "Crashes": "Καταρρεύσεις",
+  "Won’t play": "Δεν παίζει",
+  "Buffering or slow": "Αναμονή ή αργή ροή",
+  "Subtitles or audio": "Υπότιτλοι ή ήχος",
+  "Picture": "Εικόνα",
+  "Phone or cast": "Τηλέφωνο ή cast",
+  "Menus or navigation": "Μενού ή πλοήγηση",
+  "Something else": "Κάτι άλλο",
+  "Type": "Πληκτρολόγηση",
+  "Send": "Αποστολή",
+  "Sent to the developer": "Στάλθηκε στον προγραμματιστή",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Σας ευχαριστούμε. Αν επικοινωνήσετε μαζί μας στο Discord ή στα GitHub issues, αναφέρετε αυτόν τον κωδικό.",
+  "Sending your logs to the developer": "Αποστολή αρχείων καταγραφής στον προγραμματιστή",
+  "Add a note (optional)": "Προσθήκη σημείωσης (προαιρετικό)",
+  "Reference": "Κωδικός αναφοράς",
+  "Scan to describe it on GitHub": "Σαρώστε για να το περιγράψετε στο GitHub",
+  "Share logs with the developer": "Καταγραφές στον προγραμματιστή",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Τι πήγε στραβά; Τα αρχεία καταγραφής πηγαίνουν στον προγραμματιστή σφραγισμένα: μόνο εκείνος μπορεί να τα ανοίξει."
+}

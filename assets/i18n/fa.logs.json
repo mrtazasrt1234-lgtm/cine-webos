@@ -1,0 +1,22 @@
+{
+  "Close": "بستن",
+  "Log code": "کد ورود",
+  "Crashes": "کرش‌ها",
+  "Won’t play": "پخش نمی‌شود",
+  "Buffering or slow": "بافرینگ یا کندی",
+  "Subtitles or audio": "زیرنویس یا صدا",
+  "Picture": "تصویر",
+  "Phone or cast": "گوشی یا کست",
+  "Menus or navigation": "منوها یا ناوبری",
+  "Something else": "چیز دیگر",
+  "Type": "تایپ",
+  "Send": "ارسال",
+  "Sent to the developer": "برای توسعه‌دهنده ارسال شد",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "متشکریم. اگر از طریق دیسکورد یا در مسائل گیت‌هاب با ما تماس می‌گیرید، این کد مرجع را ذکر کنید.",
+  "Sending your logs to the developer": "در حال ارسال گزارش‌ها به توسعه‌دهنده",
+  "Add a note (optional)": "افزودن یادداشت (اختیاری)",
+  "Reference": "کد مرجع",
+  "Scan to describe it on GitHub": "برای توصیف آن در گیت‌هاب اسکن کنید",
+  "Share logs with the developer": "ارسال گزارش‌ها به توسعه‌دهنده",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "چه مشکلی پیش آمد؟ گزارش‌ها مهروموم‌شده به توسعه‌دهنده می‌رسند و فقط او می‌تواند بازشان کند."
+}

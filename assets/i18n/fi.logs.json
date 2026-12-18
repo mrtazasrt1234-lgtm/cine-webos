@@ -1,0 +1,22 @@
+{
+  "Close": "Sulje",
+  "Log code": "Kirjaa koodi",
+  "Crashes": "Kaatumiset",
+  "Won’t play": "Ei toistu",
+  "Buffering or slow": "Puskurointi tai hidas",
+  "Subtitles or audio": "Tekstitykset tai ääni",
+  "Picture": "Kuva",
+  "Phone or cast": "Puhelin tai cast",
+  "Menus or navigation": "Valikot tai navigointi",
+  "Something else": "Jokin muu",
+  "Type": "Kirjoita",
+  "Send": "Lähetä",
+  "Sent to the developer": "Lähetetty kehittäjälle",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Kiitos. Jos otat yhteyttä Discordissa tai GitHubin issues-osiossa, mainitse tämä viitenumero.",
+  "Sending your logs to the developer": "Lähetetään lokit kehittäjälle",
+  "Add a note (optional)": "Lisää muistiinpano (valinnainen)",
+  "Reference": "Viite",
+  "Scan to describe it on GitHub": "Skannaa kuvaillaksesi sen GitHubissa",
+  "Share logs with the developer": "Jaa lokit kehittäjälle",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Mikä meni pieleen? Lokit menevät kehittäjälle sinetöityinä: vain hän voi avata ne."
+}

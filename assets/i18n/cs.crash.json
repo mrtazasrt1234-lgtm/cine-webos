@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine se neočekávaně ukončil",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Mám posílat hlášení o pádech automaticky? Jen to, co k pádu vedlo, zapečetěné tak, aby je mohl číst jen vývojář, a smazané po 30 dnech.",
+ "Send reports": "Odeslat hlášení",
+ "Not now": "Teď ne",
+ "Never ask again": "Už se neptat",
+ "Send crash reports": "Odesílat hlášení o pádech"
+}

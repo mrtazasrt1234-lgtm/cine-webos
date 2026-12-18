@@ -1,0 +1,4 @@
+{
+  "This file needs {a} Mbit/s; this TV gets {b} Mbit/s. Try a lighter stream.": "يحتاج هذا الملف إلى {a} ميغابت/ث؛ ويحصل هذا التلفاز على {b} ميغابت/ث. جرّب بثًا أخف.",
+  "This stream is too slow for this file. Try another stream.": "هذا البث بطيء جدًا لهذا الملف. جرّب بثًا آخر."
+}

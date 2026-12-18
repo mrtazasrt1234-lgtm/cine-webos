@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine se neočekivano zatvorio",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Da li da izveštaje o padovima šaljemo automatski? Samo ono što je dovelo do pada, zapečaćeno tako da ih može čitati samo programer, i obrisano posle 30 dana.",
+ "Send reports": "Pošalji izveštaje",
+ "Not now": "Ne sada",
+ "Never ask again": "Ne pitaj ponovo",
+ "Send crash reports": "Slanje izveštaja o padovima"
+}

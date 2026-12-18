@@ -1,0 +1,22 @@
+{
+  "Close": "Stäng",
+  "Log code": "Logga kod",
+  "Crashes": "Krascher",
+  "Won’t play": "Spelas inte upp",
+  "Buffering or slow": "Buffring eller långsam",
+  "Subtitles or audio": "Undertexter eller ljud",
+  "Picture": "Bild",
+  "Phone or cast": "Telefon eller cast",
+  "Menus or navigation": "Menyer eller navigering",
+  "Something else": "Något annat",
+  "Type": "Skriv",
+  "Send": "Skicka",
+  "Sent to the developer": "Skickat till utvecklaren",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Tack. Vid kontakt på Discord eller i GitHub-issues, ange den här referensen.",
+  "Sending your logs to the developer": "Loggar skickas till utvecklaren",
+  "Add a note (optional)": "Lägg till en anteckning (valfritt)",
+  "Reference": "Referens",
+  "Scan to describe it on GitHub": "Skanna för att beskriva det på GitHub",
+  "Share logs with the developer": "Dela loggar med utvecklaren",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Vad gick fel? Loggarna skickas förseglade till utvecklaren, och bara utvecklaren kan öppna dem."
+}

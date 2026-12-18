@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine به‌طور غیرمنتظره بسته شد",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "گزارش‌های خرابی را خودکار ارسال کنیم؟ فقط آنچه به خرابی منجر شد، رمزگذاری‌شده تا تنها توسعه‌دهنده بتواند بخواندش، و پس از ۳۰ روز حذف می‌شود.",
+ "Send reports": "ارسال گزارش‌ها",
+ "Not now": "فعلاً نه",
+ "Never ask again": "دیگر نپرسید",
+ "Send crash reports": "ارسال گزارش‌های خرابی"
+}

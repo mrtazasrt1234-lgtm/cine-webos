@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine nieoczekiwanie się zamknęło",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Wysyłać raporty o awariach automatycznie? Tylko to, co doprowadziło do awarii, zaszyfrowane tak, by czytał je tylko twórca, i usuwane po 30 dniach.",
+ "Send reports": "Wyślij raporty",
+ "Not now": "Nie teraz",
+ "Never ask again": "Nie pytaj ponownie",
+ "Send crash reports": "Wysyłaj raporty o awariach"
+}

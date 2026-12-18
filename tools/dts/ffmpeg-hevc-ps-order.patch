@@ -1,0 +1,70 @@
+--- a/libavcodec/bsf/hevc_mp4toannexb.c	2026-11-30 11:05:47
++++ b/libavcodec/bsf/hevc_mp4toannexb.c	2026-11-30 11:05:47
+@@ -127,6 +127,7 @@
+ 
+     int got_irap = 0;
+     int i, ret = 0;
++    int ps_first = -1; /* Stremio Origin: the offset of this IRAP packet's own first VPS/SPS/PPS (-1: none before its first IRAP slice) */
+ 
+     ret = ff_bsf_get_packet(ctx, &in);
+     if (ret < 0)
+@@ -138,7 +139,40 @@
+         return 0;
+     }
+ 
++    /* Stremio Origin (as FFmpeg 8.0's filter does): an IRAP packet that carries its own parameter sets gets the
++     * extradata in front of them, not after them in front of the slice, so its own sets are the ones in force (a
++     * Matroska header holding a stale PPS no longer overrides each keyframe's). Only the place changes. */
+     bytestream2_init(&gb, in->data, in->size);
++    for (int off = 0; bytestream2_get_bytes_left(&gb) >= s->length_size; ) {
++        uint32_t sz = 0; int t;
++        for (i = 0; i < s->length_size; i++)
++            sz = (sz << 8) | bytestream2_get_byte(&gb);
++        if (sz < 2 || sz > bytestream2_get_bytes_left(&gb))
++            break;
++        t = (bytestream2_peek_byte(&gb) >> 1) & 0x3f;
++        if (t >= HEVC_NAL_BLA_W_LP && t <= HEVC_NAL_RSV_IRAP_VCL23)
++            break;
++        if (ps_first < 0 && t >= HEVC_NAL_VPS && t <= HEVC_NAL_PPS)
++            ps_first = off;
++        bytestream2_skip(&gb, sz);
++        off += s->length_size + sz;
++    }
++    { /* kept only when an IRAP slice follows in this packet */
++        int irap = 0; GetByteContext g2; bytestream2_init(&g2, in->data, in->size);
++        while (bytestream2_get_bytes_left(&g2) >= s->length_size) {
++            uint32_t sz = 0; int t;
++            for (i = 0; i < s->length_size; i++)
++                sz = (sz << 8) | bytestream2_get_byte(&g2);
++            if (sz < 2 || sz > bytestream2_get_bytes_left(&g2))
++                break;
++            t = (bytestream2_peek_byte(&g2) >> 1) & 0x3f;
++            if (t >= HEVC_NAL_BLA_W_LP && t <= HEVC_NAL_RSV_IRAP_VCL23) { irap = 1; break; }
++            bytestream2_skip(&g2, sz);
++        }
++        if (!irap)
++            ps_first = -1;
++    }
++    bytestream2_init(&gb, in->data, in->size);
+ 
+     while (bytestream2_get_bytes_left(&gb)) {
+         uint32_t nalu_size = 0;
+@@ -159,12 +193,15 @@
+ 
+         nalu_type = (bytestream2_peek_byte(&gb) >> 1) & 0x3f;
+ 
+-        /* prepend extradata to IRAP frames */
++        /* prepend extradata to IRAP frames (in front of the packet's own parameter sets when it has some) */
+         is_irap = nalu_type >= HEVC_NAL_BLA_W_LP &&
+                   nalu_type <= HEVC_NAL_RSV_IRAP_VCL23;
+-        add_extradata = is_irap && !got_irap;
++        if (ps_first >= 0)
++            add_extradata = !got_irap && bytestream2_tell(&gb) - s->length_size == ps_first;
++        else
++            add_extradata = is_irap && !got_irap;
+         extra_size    = add_extradata * ctx->par_out->extradata_size;
+-        got_irap     |= is_irap;
++        got_irap     |= is_irap || add_extradata;
+ 
+         if (FFMIN(INT_MAX, SIZE_MAX) < 4ULL + nalu_size + extra_size) {
+             ret = AVERROR_INVALIDDATA;

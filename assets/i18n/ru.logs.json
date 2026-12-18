@@ -1,0 +1,22 @@
+{
+  "Log code": "Код логов",
+  "Close": "Закрыть",
+  "Crashes": "Вылеты",
+  "Won’t play": "Не воспроизводится",
+  "Buffering or slow": "Буферизация или медленно",
+  "Subtitles or audio": "Субтитры или звук",
+  "Picture": "Изображение",
+  "Phone or cast": "Телефон или трансляция",
+  "Menus or navigation": "Меню или навигация",
+  "Something else": "Другое",
+  "Type": "Ввести",
+  "Send": "Отправить",
+  "Sent to the developer": "Отправлено разработчику",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Спасибо. Если вы свяжетесь с нами в Discord или в GitHub issues, укажите этот код.",
+  "Sending your logs to the developer": "Отправка логов разработчику",
+  "Add a note (optional)": "Добавить заметку (необязательно)",
+  "Reference": "Код",
+  "Scan to describe it on GitHub": "Отсканируйте, чтобы описать на GitHub",
+  "Share logs with the developer": "Отправить логи разработчику",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Что пошло не так? Логи уходят разработчику в запечатанном виде: открыть их может только он."
+}

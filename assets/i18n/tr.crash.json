@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine beklenmedik şekilde kapandı",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Çökme raporları otomatik gönderilsin mi? Yalnızca çökmeye yol açan veriler; yalnızca geliştiricinin okuyabileceği şekilde mühürlü ve 30 gün sonra silinir.",
+ "Send reports": "Raporları gönder",
+ "Not now": "Şimdi değil",
+ "Never ask again": "Bir daha sorma",
+ "Send crash reports": "Çökme raporlarını gönder"
+}

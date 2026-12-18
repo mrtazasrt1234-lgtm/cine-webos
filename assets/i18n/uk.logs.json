@@ -1,0 +1,22 @@
+{
+  "Close": "Закрити",
+  "Log code": "Код журналу",
+  "Crashes": "Вильоти",
+  "Won’t play": "Не відтворюється",
+  "Buffering or slow": "Буферизація або повільно",
+  "Subtitles or audio": "Субтитри або звук",
+  "Picture": "Зображення",
+  "Phone or cast": "Телефон або трансляція",
+  "Menus or navigation": "Меню або навігація",
+  "Something else": "Інше",
+  "Type": "Ввести",
+  "Send": "Надіслати",
+  "Sent to the developer": "Надіслано розробнику",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Дякуємо. Якщо ви зв’яжетеся з нами в Discord або в GitHub issues, вкажіть цей код.",
+  "Sending your logs to the developer": "Надсилання логів розробнику",
+  "Add a note (optional)": "Додати примітку (необов’язково)",
+  "Reference": "Код",
+  "Scan to describe it on GitHub": "Скануйте, щоб описати на GitHub",
+  "Share logs with the developer": "Надіслати логи розробнику",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Що пішло не так? Логи надходять розробнику запечатаними: відкрити їх може лише він."
+}

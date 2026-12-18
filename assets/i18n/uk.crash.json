@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine несподівано закрився",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Надсилати звіти про збої автоматично? Лише те, що призвело до збою, зашифроване так, щоб читати міг тільки розробник, і видаляється через 30 днів.",
+ "Send reports": "Надсилати звіти",
+ "Not now": "Не зараз",
+ "Never ask again": "Більше не питати",
+ "Send crash reports": "Надсилання звітів про збої"
+}

@@ -1,0 +1,22 @@
+{
+  "Close": "Đóng",
+  "Log code": "Mã nhật ký",
+  "Crashes": "Sập ứng dụng",
+  "Won’t play": "Không phát được",
+  "Buffering or slow": "Tải chậm hoặc giật",
+  "Subtitles or audio": "Phụ đề hoặc âm thanh",
+  "Picture": "Hình ảnh",
+  "Phone or cast": "Điện thoại hoặc truyền",
+  "Menus or navigation": "Menu hoặc điều hướng",
+  "Something else": "Vấn đề khác",
+  "Type": "Nhập",
+  "Send": "Gửi",
+  "Sent to the developer": "Đã gửi cho nhà phát triển",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Cảm ơn bạn. Nếu liên hệ với chúng tôi qua Discord hoặc GitHub issues, hãy nêu mã tham chiếu này.",
+  "Sending your logs to the developer": "Đang gửi nhật ký cho nhà phát triển",
+  "Add a note (optional)": "Thêm ghi chú (không bắt buộc)",
+  "Reference": "Mã tham chiếu",
+  "Scan to describe it on GitHub": "Quét để mô tả trên GitHub",
+  "Share logs with the developer": "Chia sẻ nhật ký với nhà phát triển",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Đã xảy ra lỗi gì? Nhật ký được gửi cho nhà phát triển dưới dạng niêm phong: chỉ họ mới mở được."
+}

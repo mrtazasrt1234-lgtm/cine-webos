@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Torrent sunucusu",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Yalnızca bu cihaz. Torrentler, stremio-service çalışan bir bilgisayarda indirilir; OK, telefonundan ayarlayabilirsin",
+ "This device only": "Yalnızca bu cihaz",
+ "Torrent server not reachable: playing here": "Torrent sunucusuna ulaşılamıyor: burada oynatılıyor",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Telefonunla tara ve stremio-service çalışan bir bilgisayarın adresini yaz. Boş: torrentler burada indirilir",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "stremio-service çalışan bir bilgisayar torrentleri indirir; bu cihaz yalnızca oynatır. Adresi bağlantı noktasıyla birlikte (genellikle 11470). Bu cihazda indirmek için boş bırak.",
+ "It stays on this device only.": "Yalnızca bu cihazda kalır.",
+ "That doesn’t look like an address.": "Bu bir adrese benzemiyor."
+}

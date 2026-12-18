@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Διακομιστής torrent",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Μόνο αυτή η συσκευή. Τα torrent κατεβαίνουν σε υπολογιστή με stremio-service· OK, μπορείς να το ρυθμίσεις από το τηλέφωνό σου",
+ "This device only": "Μόνο αυτή η συσκευή",
+ "Torrent server not reachable: playing here": "Ο διακομιστής torrent δεν είναι προσβάσιμος: αναπαραγωγή εδώ",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Σάρωσε με το τηλέφωνό σου και γράψε τη διεύθυνση ενός υπολογιστή με stremio-service. Κενό: τα torrent κατεβαίνουν εδώ",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Ένας υπολογιστής με stremio-service κατεβάζει τα torrent· αυτή η συσκευή μόνο τα αναπαράγει. Η διεύθυνσή του με τη θύρα (συνήθως 11470). Άφησέ το κενό για λήψη σε αυτή τη συσκευή.",
+ "It stays on this device only.": "Μένει μόνο σε αυτή τη συσκευή.",
+ "That doesn’t look like an address.": "Αυτό δεν μοιάζει με διεύθυνση."
+}

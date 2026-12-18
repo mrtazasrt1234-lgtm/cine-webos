@@ -1,0 +1,10 @@
+{
+ "Torrent server": "سرور تورنت",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "فقط روی این دستگاه. تورنت‌ها روی رایانه‌ای با stremio-service دانلود می‌شوند؛ OK، از تلفنت هم می‌شود تنظیمش کرد",
+ "This device only": "فقط این دستگاه",
+ "Torrent server not reachable: playing here": "سرور تورنت در دسترس نیست: اینجا پخش می‌شود",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "با تلفنت اسکن کن و نشانی رایانه‌ای با stremio-service را تایپ کن. خالی: تورنت‌ها اینجا دانلود می‌شوند",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "رایانه‌ای با stremio-service تورنت‌ها را دانلود می‌کند؛ این دستگاه فقط پخششان می‌کند. نشانی آن همراه با پورت (معمولاً 11470). برای دانلود روی این دستگاه، خالی بگذارش.",
+ "It stays on this device only.": "فقط روی همین دستگاه می‌ماند.",
+ "That doesn’t look like an address.": "این شبیه یک نشانی نیست."
+}

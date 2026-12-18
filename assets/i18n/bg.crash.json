@@ -1,0 +1,8 @@
+{
+ "Cine closed unexpectedly": "Cine се затвори неочаквано",
+ "Send crash reports by themselves? Only what led to the crash, sealed so only the developer can read it, and deleted after 30 days.": "Да се изпращат ли автоматично докладите за сривове? Само това, което е довело до срива, запечатано така, че да го чете само разработчикът, и изтрито след 30 дни.",
+ "Send reports": "Изпрати докладите",
+ "Not now": "Не сега",
+ "Never ask again": "Не питай пак",
+ "Send crash reports": "Изпращане на доклади за сривове"
+}

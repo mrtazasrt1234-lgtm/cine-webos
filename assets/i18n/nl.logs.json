@@ -1,0 +1,22 @@
+{
+  "Log code": "Logcode",
+  "Close": "Sluiten",
+  "Crashes": "Crashes",
+  "Won’t play": "Speelt niet af",
+  "Buffering or slow": "Buffert of traag",
+  "Subtitles or audio": "Ondertiteling of geluid",
+  "Picture": "Beeld",
+  "Phone or cast": "Telefoon of cast",
+  "Menus or navigation": "Menu’s of navigatie",
+  "Something else": "Iets anders",
+  "Type": "Typen",
+  "Send": "Verzenden",
+  "Sent to the developer": "Verzonden naar de ontwikkelaar",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Bedankt. Vermeld bij contact via Discord of GitHub-issues deze referentie.",
+  "Sending your logs to the developer": "Logs worden naar de ontwikkelaar gestuurd",
+  "Add a note (optional)": "Notitie toevoegen (optioneel)",
+  "Reference": "Referentie",
+  "Scan to describe it on GitHub": "Scan om het op GitHub te beschrijven",
+  "Share logs with the developer": "Logs delen met de ontwikkelaar",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Wat ging er mis? De logs gaan verzegeld naar de ontwikkelaar: alleen hij kan ze openen."
+}

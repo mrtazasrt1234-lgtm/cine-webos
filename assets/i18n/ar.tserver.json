@@ -1,0 +1,10 @@
+{
+ "Torrent server": "خادم التورنت",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "هذا الجهاز فقط. تُنزَّل التورنتات على كمبيوتر يعمل بـ stremio-service؛ لا بأس بضبطه من هاتفك بزر OK",
+ "This device only": "هذا الجهاز فقط",
+ "Torrent server not reachable: playing here": "خادم التورنت غير متاح: التشغيل هنا",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "امسح بهاتفك واكتب عنوان كمبيوتر يعمل بـ stremio-service. إن تُرك فارغًا: تُنزَّل التورنتات هنا",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "كمبيوتر يعمل بـ stremio-service يُنزّل التورنتات، وهذا الجهاز يشغّلها فقط. عنوانه مع المنفذ (عادةً 11470). اتركه فارغًا لتنزيل التورنتات على هذا الجهاز.",
+ "It stays on this device only.": "يبقى على هذا الجهاز فقط.",
+ "That doesn’t look like an address.": "لا يبدو هذا عنوانًا."
+}

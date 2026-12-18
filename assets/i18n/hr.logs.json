@@ -1,0 +1,22 @@
+{
+  "Close": "Zatvori",
+  "Log code": "Kod zapisnika",
+  "Crashes": "Rušenja",
+  "Won’t play": "Ne reproducira se",
+  "Buffering or slow": "Učitavanje ili sporo",
+  "Subtitles or audio": "Titlovi ili zvuk",
+  "Picture": "Slika",
+  "Phone or cast": "Telefon ili cast",
+  "Menus or navigation": "Izbornici ili navigacija",
+  "Something else": "Nešto drugo",
+  "Type": "Upiši",
+  "Send": "Pošalji",
+  "Sent to the developer": "Poslano razvojnom programeru",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Hvala. Ako nas kontaktirate na Discordu ili u GitHub issues, navedite ovu referencu.",
+  "Sending your logs to the developer": "Šaljemo zapisnike razvojnom programeru",
+  "Add a note (optional)": "Dodaj bilješku (neobavezno)",
+  "Reference": "Referenca",
+  "Scan to describe it on GitHub": "Skenirajte za opis na GitHubu",
+  "Share logs with the developer": "Podijeli zapisnike s razvojnim programerom",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Što je pošlo po zlu? Zapisnici idu razvojnom programeru zapečaćeni: samo on ih može otvoriti."
+}

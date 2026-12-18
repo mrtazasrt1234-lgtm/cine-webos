@@ -1,0 +1,22 @@
+{
+  "Log code": "Código de registro",
+  "Close": "Cerrar",
+  "Crashes": "Cierres inesperados",
+  "Won’t play": "No se reproduce",
+  "Buffering or slow": "Buffering o lentitud",
+  "Subtitles or audio": "Subtítulos o audio",
+  "Picture": "Imagen",
+  "Phone or cast": "Teléfono o cast",
+  "Menus or navigation": "Menús o navegación",
+  "Something else": "Otra cosa",
+  "Type": "Escribir",
+  "Send": "Enviar",
+  "Sent to the developer": "Enviado al desarrollador",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Gracias. Si nos contacta por Discord o en los issues de GitHub, mencione este código.",
+  "Sending your logs to the developer": "Enviando los registros al desarrollador",
+  "Add a note (optional)": "Añadir una nota (opcional)",
+  "Reference": "Referencia",
+  "Scan to describe it on GitHub": "Escanee para describirlo en GitHub",
+  "Share logs with the developer": "Compartir registros con el desarrollador",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "¿Qué salió mal? Los registros van al desarrollador cifrados: solo él puede abrirlos."
+}

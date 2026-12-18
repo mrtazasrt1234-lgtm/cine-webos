@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Torrentserver",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Endast den här enheten. Torrents laddas ner på en dator som kör stremio-service; OK, du kan ställa in den från mobilen",
+ "This device only": "Endast den här enheten",
+ "Torrent server not reachable: playing here": "Torrentservern går inte att nå: spelar upp här",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Skanna med mobilen och skriv adressen till en dator som kör stremio-service. Tomt: torrents laddas ner här",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "En dator som kör stremio-service laddar ner torrents; den här enheten spelar bara upp dem. Dess adress med porten (vanligtvis 11470). Lämna tomt för att ladda ner på den här enheten.",
+ "It stays on this device only.": "Den stannar bara på den här enheten.",
+ "That doesn’t look like an address.": "Det ser inte ut som en adress."
+}

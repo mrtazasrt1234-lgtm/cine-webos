@@ -1,0 +1,22 @@
+{
+  "Close": "Затвори",
+  "Log code": "Код за логовете",
+  "Crashes": "Срив",
+  "Won’t play": "Не се пуска",
+  "Buffering or slow": "Буфериране или бавно",
+  "Subtitles or audio": "Субтитри или звук",
+  "Picture": "Картина",
+  "Phone or cast": "Телефон или предаване",
+  "Menus or navigation": "Менюта или навигация",
+  "Something else": "Нещо друго",
+  "Type": "Напиши",
+  "Send": "Изпрати",
+  "Sent to the developer": "Изпратено на разработчика",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Благодарим. Ако се свържете с нас в Discord или в GitHub issues, посочете този код.",
+  "Sending your logs to the developer": "Изпращане на журналите до разработчика",
+  "Add a note (optional)": "Добави бележка (по избор)",
+  "Reference": "Референция",
+  "Scan to describe it on GitHub": "Сканирайте, за да го опишете в GitHub",
+  "Share logs with the developer": "Сподели журналите с разработчика",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Какво се обърка? Журналите отиват при разработчика запечатани: само той може да ги отвори."
+}

@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Torrentový server",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Iba toto zariadenie. Torrenty sa sťahujú na počítači so stremio-service; OK, dá sa nastaviť z telefónu",
+ "This device only": "Iba toto zariadenie",
+ "Torrent server not reachable: playing here": "Torrentový server nie je dostupný: prehráva sa tu",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Naskenuj telefónom a zadaj adresu počítača so stremio-service. Prázdne: torrenty sa sťahujú tu",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Počítač so stremio-service sťahuje torrenty; toto zariadenie ich iba prehráva. Jeho adresa s portom (zvyčajne 11470). Nechaj prázdne, ak sa má sťahovať na tomto zariadení.",
+ "It stays on this device only.": "Zostáva iba na tomto zariadení.",
+ "That doesn’t look like an address.": "To nevyzerá ako adresa."
+}

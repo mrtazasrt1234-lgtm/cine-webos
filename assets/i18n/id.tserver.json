@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Server torrent",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Hanya perangkat ini. Torrent diunduh di komputer yang menjalankan stremio-service; OK, bisa diatur dari ponsel",
+ "This device only": "Hanya perangkat ini",
+ "Torrent server not reachable: playing here": "Server torrent tidak dapat dijangkau: diputar di sini",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Pindai dengan ponsel dan ketik alamat komputer yang menjalankan stremio-service. Kosong: torrent diunduh di sini",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Komputer yang menjalankan stremio-service mengunduh torrent; perangkat ini hanya memutarnya. Alamatnya beserta port (biasanya 11470). Kosongkan untuk mengunduh di perangkat ini.",
+ "It stays on this device only.": "Tetap hanya di perangkat ini.",
+ "That doesn’t look like an address.": "Itu tidak terlihat seperti alamat."
+}

@@ -1,0 +1,22 @@
+{
+  "Log code": "Código do log",
+  "Close": "Fechar",
+  "Crashes": "Falhas",
+  "Won’t play": "Não reproduz",
+  "Buffering or slow": "Buffering ou lentidão",
+  "Subtitles or audio": "Legendas ou áudio",
+  "Picture": "Imagem",
+  "Phone or cast": "Telemóvel ou cast",
+  "Menus or navigation": "Menus ou navegação",
+  "Something else": "Outra coisa",
+  "Type": "Escrever",
+  "Send": "Enviar",
+  "Sent to the developer": "Enviado ao programador",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Obrigado. Se nos contactar no Discord ou nos issues do GitHub, indique esta referência.",
+  "Sending your logs to the developer": "A enviar os registos ao programador",
+  "Add a note (optional)": "Adicionar uma nota (opcional)",
+  "Reference": "Referência",
+  "Scan to describe it on GitHub": "Digitalize para o descrever no GitHub",
+  "Share logs with the developer": "Partilhar registos com o programador",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "O que correu mal? Os registos seguem selados para o programador, que é o único que os pode abrir."
+}

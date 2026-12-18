@@ -1,0 +1,22 @@
+{
+  "Log code": "Günlük kodu",
+  "Close": "Kapat",
+  "Crashes": "Çökmeler",
+  "Won’t play": "Oynatılmıyor",
+  "Buffering or slow": "Tamponlama veya yavaş",
+  "Subtitles or audio": "Altyazı veya ses",
+  "Picture": "Görüntü",
+  "Phone or cast": "Telefon veya cast",
+  "Menus or navigation": "Menüler veya gezinme",
+  "Something else": "Başka bir şey",
+  "Type": "Yaz",
+  "Send": "Gönder",
+  "Sent to the developer": "Geliştiriciye gönderildi",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Teşekkürler. Discord veya GitHub issues üzerinden iletişime geçerseniz bu referans kodunu belirtin.",
+  "Sending your logs to the developer": "Günlükler geliştiriciye gönderiliyor",
+  "Add a note (optional)": "Not ekle (isteğe bağlı)",
+  "Reference": "Referans",
+  "Scan to describe it on GitHub": "GitHub'da açıklamak için tarayın",
+  "Share logs with the developer": "Günlükleri geliştiriciyle paylaş",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Ne ters gitti? Günlükler geliştiriciye mühürlü gider; yalnızca o açabilir."
+}

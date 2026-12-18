@@ -1,0 +1,22 @@
+{
+  "Log code": "Code du journal",
+  "Close": "Fermer",
+  "Crashes": "Plantages",
+  "Won’t play": "Ne se lance pas",
+  "Buffering or slow": "Chargement ou lenteur",
+  "Subtitles or audio": "Sous-titres ou audio",
+  "Picture": "Image",
+  "Phone or cast": "Téléphone ou diffusion",
+  "Menus or navigation": "Menus ou navigation",
+  "Something else": "Autre chose",
+  "Type": "Saisir",
+  "Send": "Envoyer",
+  "Sent to the developer": "Envoyé au développeur",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Merci. Si vous nous contactez sur Discord ou dans les issues GitHub, mentionnez cette référence.",
+  "Sending your logs to the developer": "Envoi de vos journaux au développeur",
+  "Add a note (optional)": "Ajouter une note (facultatif)",
+  "Reference": "Référence",
+  "Scan to describe it on GitHub": "Scannez pour le décrire sur GitHub",
+  "Share logs with the developer": "Partager les journaux avec le développeur",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Que s’est-il passé ? Vos journaux partent chez le développeur, scellés : lui seul peut les ouvrir."
+}

@@ -1,0 +1,22 @@
+{
+  "Close": "Lukk",
+  "Log code": "Logg kode",
+  "Crashes": "Krasj",
+  "Won’t play": "Spiller ikke av",
+  "Buffering or slow": "Buffring eller treg",
+  "Subtitles or audio": "Undertekster eller lyd",
+  "Picture": "Bilde",
+  "Phone or cast": "Mobil eller cast",
+  "Menus or navigation": "Menyer eller navigasjon",
+  "Something else": "Noe annet",
+  "Type": "Skriv",
+  "Send": "Send",
+  "Sent to the developer": "Sendt til utvikleren",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Takk. Ved kontakt på Discord eller i GitHub-issues, oppgi denne referansen.",
+  "Sending your logs to the developer": "Sender loggene til utvikleren",
+  "Add a note (optional)": "Legg til et notat (valgfritt)",
+  "Reference": "Referanse",
+  "Scan to describe it on GitHub": "Skann for å beskrive det på GitHub",
+  "Share logs with the developer": "Del logger med utvikleren",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Hva gikk galt? Loggene sendes forseglet til utvikleren, og bare utvikleren kan åpne dem."
+}

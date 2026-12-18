@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Torrent-kiszolgáló",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Csak ez az eszköz. A torrentek a stremio-service-t futtató számítógépen töltődnek le; OK, a telefonodról is beállítható",
+ "This device only": "Csak ez az eszköz",
+ "Torrent server not reachable: playing here": "A torrent-kiszolgáló nem érhető el: lejátszás itt",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Olvasd be telefonnal, és írd be a stremio-service-t futtató számítógép címét. Üresen: a torrentek itt töltődnek le",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "A stremio-service-t futtató számítógép tölti le a torrenteket; ez az eszköz csak lejátssza őket. Címe a porttal (általában 11470). Üresen hagyva ezen az eszközön tölt le.",
+ "It stays on this device only.": "Csak ezen az eszközön marad.",
+ "That doesn’t look like an address.": "Ez nem úgy néz ki, mint egy cím."
+}

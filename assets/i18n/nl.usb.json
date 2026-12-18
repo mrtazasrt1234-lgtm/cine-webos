@@ -1,0 +1,15 @@
+{
+  "USB drive found: use it for torrents?": "USB-schijf gevonden: gebruiken voor torrents?",
+  "Cache torrents on USB": "Torrents op USB bufferen",
+  "No drive": "Geen schijf",
+  "Plug in a USB drive to keep torrents on it": "Sluit een USB-schijf aan om torrents erop te bewaren",
+  "USB drive": "USB-schijf",
+  "{n} GB free": "{n} GB vrij",
+  "Faster seeks and less memory used": "Sneller spoelen en minder geheugengebruik",
+  "USB drive found": "USB-schijf gevonden",
+  "Set up": "Instellen",
+  "Restart the TV for USB": "Herstart de tv voor USB",
+  "Why": "Waarom",
+  "USB not available": "USB niet beschikbaar",
+  "This TV doesn't give apps its USB drives, even after a restart": "Deze tv geeft apps geen USB-schijven, ook niet na een herstart"
+}

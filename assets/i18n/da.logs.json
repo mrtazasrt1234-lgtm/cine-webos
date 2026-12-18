@@ -1,0 +1,22 @@
+{
+  "Close": "Luk",
+  "Log code": "Logkode",
+  "Crashes": "Nedbrud",
+  "Won’t play": "Afspilles ikke",
+  "Buffering or slow": "Buffering eller langsomt",
+  "Subtitles or audio": "Undertekster eller lyd",
+  "Picture": "Billede",
+  "Phone or cast": "Telefon eller cast",
+  "Menus or navigation": "Menuer eller navigation",
+  "Something else": "Noget andet",
+  "Type": "Skriv",
+  "Send": "Send",
+  "Sent to the developer": "Sendt til udvikleren",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Tak. Ved kontakt på Discord eller i GitHub-issues, oplys denne reference.",
+  "Sending your logs to the developer": "Logfiler sendes til udvikleren",
+  "Add a note (optional)": "Tilføj en note (valgfrit)",
+  "Reference": "Reference",
+  "Scan to describe it on GitHub": "Scan for at beskrive det på GitHub",
+  "Share logs with the developer": "Del logfiler med udvikleren",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Hvad gik galt? Logfilerne sendes forseglede til udvikleren, og kun udvikleren kan åbne dem."
+}

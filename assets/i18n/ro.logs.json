@@ -1,0 +1,22 @@
+{
+  "Close": "Închideți",
+  "Log code": "Cod de conectare",
+  "Crashes": "Blocări",
+  "Won’t play": "Nu se redă",
+  "Buffering or slow": "Încărcare lentă",
+  "Subtitles or audio": "Subtitrări sau audio",
+  "Picture": "Imagine",
+  "Phone or cast": "Telefon sau cast",
+  "Menus or navigation": "Meniuri sau navigare",
+  "Something else": "Altceva",
+  "Type": "Scrie",
+  "Send": "Trimite",
+  "Sent to the developer": "Trimis dezvoltatorului",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Mulțumim. La contactarea pe Discord sau în GitHub issues, menționați acest cod de referință.",
+  "Sending your logs to the developer": "Se trimit jurnalele către dezvoltator",
+  "Add a note (optional)": "Adaugă o notă (opțional)",
+  "Reference": "Referință",
+  "Scan to describe it on GitHub": "Scanează pentru descriere pe GitHub",
+  "Share logs with the developer": "Trimite jurnalele dezvoltatorului",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Ce a mers prost? Jurnalele ajung la dezvoltator sigilate: doar el le poate deschide."
+}

@@ -1,0 +1,42 @@
+{
+  "version": "1.2.0",
+  "items": [
+    {
+      "icon": "wn_people",
+      "title": "Profiles",
+      "text": "Who's watching? Each person has their own library, Continue Watching and Trakt."
+    },
+    {
+      "icon": "pf_edit",
+      "title": "Home Studio",
+      "text": "Three layouts, your colours, trailers and the rows you want, seen on Home as you choose."
+    },
+    {
+      "icon": "ps_picture",
+      "title": "Player Studio",
+      "text": "Subtitles, seek bar, picture size and skips, tried out on a film."
+    },
+    {
+      "icon": "wn_av",
+      "title": "Play from Home",
+      "text": "OK on a poster plays the best stream at once; hold OK for its page."
+    },
+    {
+      "icon": "g_phone",
+      "title": "Play a link",
+      "text": "Paste a video link in Search or on your phone, and it plays on the TV."
+    },
+    {
+      "icon": "g_bug",
+      "title": "Share logs",
+      "text": "Sent in one click from Settings › About, with a note if you like."
+    },
+    "And much more."
+  ],
+  "support": {
+    "title": "Cine on GitHub",
+    "message": "Updates, releases and the source code",
+    "url": "https://github.com/mrtazasrt1234-lgtm/cine-webos/releases",
+    "github": "https://github.com/mrtazasrt1234-lgtm/cine-webos"
+  }
+}

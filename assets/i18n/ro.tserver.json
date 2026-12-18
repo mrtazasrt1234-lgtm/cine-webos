@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Server de torrente",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Doar acest dispozitiv. Torrentele se descarcă pe un computer cu stremio-service; OK, se poate seta de pe telefon",
+ "This device only": "Doar acest dispozitiv",
+ "Torrent server not reachable: playing here": "Serverul de torrente nu este accesibil: redare aici",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Scanează cu telefonul și scrie adresa unui computer cu stremio-service. Gol: torrentele se descarcă aici",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Un computer cu stremio-service descarcă torrentele; acest dispozitiv le redă doar. Adresa lui, cu portul (de obicei 11470). Lasă gol pentru a descărca pe acest dispozitiv.",
+ "It stays on this device only.": "Rămâne doar pe acest dispozitiv.",
+ "That doesn’t look like an address.": "Nu pare o adresă."
+}

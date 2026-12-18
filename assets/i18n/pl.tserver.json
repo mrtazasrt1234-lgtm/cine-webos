@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Serwer torrentów",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Tylko to urządzenie. Torrenty są pobierane na komputerze z uruchomionym stremio-service; OK, można to ustawić z telefonu",
+ "This device only": "Tylko to urządzenie",
+ "Torrent server not reachable: playing here": "Serwer torrentów jest niedostępny: odtwarzanie tutaj",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Zeskanuj telefonem i wpisz adres komputera z uruchomionym stremio-service. Puste: torrenty są pobierane tutaj",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Komputer z uruchomionym stremio-service pobiera torrenty; to urządzenie je tylko odtwarza. Jego adres z portem (zwykle 11470). Zostaw puste, aby pobierać na tym urządzeniu.",
+ "It stays on this device only.": "Pozostaje tylko na tym urządzeniu.",
+ "That doesn’t look like an address.": "To nie wygląda na adres."
+}

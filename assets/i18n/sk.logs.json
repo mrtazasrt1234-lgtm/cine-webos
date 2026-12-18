@@ -1,0 +1,22 @@
+{
+  "Close": "Zavrieť",
+  "Log code": "Kód na prihlásenie",
+  "Crashes": "Pády",
+  "Won’t play": "Nehrá sa",
+  "Buffering or slow": "Načítavanie alebo pomalé",
+  "Subtitles or audio": "Titulky alebo zvuk",
+  "Picture": "Obraz",
+  "Phone or cast": "Telefón alebo cast",
+  "Menus or navigation": "Ponuky alebo navigácia",
+  "Something else": "Niečo iné",
+  "Type": "Písať",
+  "Send": "Odoslať",
+  "Sent to the developer": "Odoslané vývojárovi",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Ďakujeme. Ak nás kontaktujete na Discorde alebo v GitHub issues, uveďte tento referenčný kód.",
+  "Sending your logs to the developer": "Odosielanie záznamov vývojárovi",
+  "Add a note (optional)": "Pridať poznámku (voliteľné)",
+  "Reference": "Referencia",
+  "Scan to describe it on GitHub": "Naskenujte na popis na GitHube",
+  "Share logs with the developer": "Zdieľať záznamy s vývojárom",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Čo sa pokazilo? Záznamy idú vývojárovi zapečatené: otvoriť ich môže iba on."
+}

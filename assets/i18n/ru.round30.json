@@ -1,0 +1,4 @@
+{
+  "This file needs {a} Mbit/s; this TV gets {b} Mbit/s. Try a lighter stream.": "Этому файлу нужно {a} Мбит/с, а телевизор получает {b} Мбит/с. Попробуйте поток полегче.",
+  "This stream is too slow for this file. Try another stream.": "Этот поток слишком медленный для этого файла. Попробуйте другой поток."
+}

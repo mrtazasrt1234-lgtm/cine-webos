@@ -1,0 +1,15 @@
+{
+  "USB drive found: use it for torrents?": "USB sürücü bulundu: torrentler için kullanılsın mı?",
+  "Cache torrents on USB": "Torrentleri USB'de önbelleğe al",
+  "No drive": "Sürücü yok",
+  "Plug in a USB drive to keep torrents on it": "Torrentleri saklamak için bir USB sürücü takın",
+  "USB drive": "USB sürücü",
+  "{n} GB free": "{n} GB boş",
+  "Faster seeks and less memory used": "Daha hızlı sarma ve daha az bellek kullanımı",
+  "USB drive found": "USB sürücü bulundu",
+  "Set up": "Kur",
+  "Restart the TV for USB": "USB için TV'yi yeniden başlatın",
+  "Why": "Neden",
+  "USB not available": "USB kullanılamıyor",
+  "This TV doesn't give apps its USB drives, even after a restart": "Bu TV, uygulamalara USB sürücülerini vermiyor, yeniden başlatmadan sonra da"
+}

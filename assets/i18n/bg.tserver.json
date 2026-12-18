@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Торент сървър",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Само на това устройство. Торентите се свалят на компютър със stremio-service; OK, може да се настрои от телефона",
+ "This device only": "Само на това устройство",
+ "Torrent server not reachable: playing here": "Торент сървърът не е достъпен: възпроизвеждане тук",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Сканирай с телефона и въведи адреса на компютър със stremio-service. Празно: торентите се свалят тук",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Компютър със stremio-service сваля торентите; това устройство само ги възпроизвежда. Адресът му с порта (обикновено 11470). Остави празно, за да се сваля на това устройство.",
+ "It stays on this device only.": "Остава само на това устройство.",
+ "That doesn’t look like an address.": "Това не прилича на адрес."
+}

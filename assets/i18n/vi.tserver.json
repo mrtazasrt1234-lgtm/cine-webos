@@ -1,0 +1,10 @@
+{
+ "Torrent server": "Máy chủ torrent",
+ "This device only. Torrents download on a computer running stremio-service; OK to set it from your phone": "Chỉ thiết bị này. Torrent được tải xuống trên máy tính chạy stremio-service; OK, có thể thiết lập từ điện thoại",
+ "This device only": "Chỉ thiết bị này",
+ "Torrent server not reachable: playing here": "Không kết nối được máy chủ torrent: phát tại đây",
+ "Scan with your phone and type the address of a computer running stremio-service. Empty: torrents download here": "Quét bằng điện thoại rồi nhập địa chỉ của máy tính chạy stremio-service. Để trống: torrent sẽ tải tại đây",
+ "A computer running stremio-service downloads the torrents; this device only plays them. Its address, with the port (usually 11470). Leave it empty to download on this device.": "Máy tính chạy stremio-service tải torrent; thiết bị này chỉ phát. Địa chỉ kèm cổng (thường là 11470). Để trống để tải trên thiết bị này.",
+ "It stays on this device only.": "Chỉ giữ trên thiết bị này.",
+ "That doesn’t look like an address.": "Đây không giống một địa chỉ."
+}

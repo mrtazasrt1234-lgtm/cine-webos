@@ -1,0 +1,17 @@
+{
+  "id": "com.cinechan.cine",
+  "version": "1.2.2",
+  "vendor": "Cine",
+  "type": "native",
+  "main": "stremioorigin",
+  "title": "Cine",
+  "icon": "cine-icon.png",
+  "largeIcon": "cine-largeIcon.png",
+  "bgImage": "cine-bgImage.png",
+  "imageForRecents": "cine-imageForRecents.png",
+  "bgColor": "#0c0b11",
+  "iconColor": "#1a1430",
+  "resolution": "1920x1080",
+  "requiredPermissions": ["all", "settings.query", "systemconfig.query", "application.launcher", "physicaldevice.query"],
+  "nativeLifeCycleInterfaceVersion": 2
+}

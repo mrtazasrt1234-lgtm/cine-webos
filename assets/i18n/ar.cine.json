@@ -1,0 +1,16 @@
+{
+  "Sign in with Cinemana": "سجّل الدخول بحساب سينمانا",
+  "Wrong email or password": "البريد أو كلمة المرور غير صحيحة",
+  "Cinemana's sign-in server is busy. Try again": "خادم تسجيل الدخول في سينمانا مشغول. حاول مرة أخرى",
+  "Featured": "المميز",
+  "Latest · Movies": "أحدث الأفلام",
+  "Latest · Series": "أحدث المسلسلات",
+  "That link is not an addon that can be added": "هذا الرابط ليس مصدراً يمكن إضافته",
+  "Latest Movies": "أحدث الأفلام",
+  "Latest Series": "أحدث المسلسلات",
+  "Paste or type its link (it ends in manifest.json) in Search, or on your phone": "الصق رابطه (ينتهي بـ manifest.json) أو اكتبه في البحث، أو من هاتفك",
+  "Cine on GitHub": "سيني على GitHub",
+  "Updates, releases and the source code": "التحديثات والإصدارات والشيفرة المصدرية",
+  "Releases": "الإصدارات",
+  "Source code": "الشيفرة المصدرية"
+}

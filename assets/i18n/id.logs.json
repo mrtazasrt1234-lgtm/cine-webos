@@ -1,0 +1,22 @@
+{
+  "Close": "Tutup",
+  "Log code": "Kode masuk",
+  "Crashes": "Crash",
+  "Won’t play": "Tidak bisa diputar",
+  "Buffering or slow": "Buffering atau lambat",
+  "Subtitles or audio": "Subtitle atau audio",
+  "Picture": "Gambar",
+  "Phone or cast": "Ponsel atau cast",
+  "Menus or navigation": "Menu atau navigasi",
+  "Something else": "Lainnya",
+  "Type": "Ketik",
+  "Send": "Kirim",
+  "Sent to the developer": "Terkirim ke pengembang",
+  "Thank you. If you contact us on Discord or in GitHub issues, mention this reference.": "Terima kasih. Jika menghubungi kami di Discord atau di GitHub issues, sebutkan referensi ini.",
+  "Sending your logs to the developer": "Mengirim log ke pengembang",
+  "Add a note (optional)": "Tambahkan catatan (opsional)",
+  "Reference": "Referensi",
+  "Scan to describe it on GitHub": "Pindai untuk menjelaskannya di GitHub",
+  "Share logs with the developer": "Bagikan log dengan pengembang",
+  "What went wrong? Your logs go to the developer, sealed: only they can open them.": "Apa yang salah? Log dikirim ke pengembang dalam keadaan tersegel: hanya pengembang yang bisa membukanya."
+}
