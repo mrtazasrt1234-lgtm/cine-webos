@@ -14,3 +14,8 @@ IPK="$ROOT/dist/com.cinechan.cine_${VER}_arm.ipk"
 git -C "$ROOT" add pkg/appinfo.json && git -C "$ROOT" commit -q -m "Cine $VER" || true
 git -C "$ROOT" push -q
 (cd "$ROOT" && gh release create "v$VER" "$IPK" --title "Cine $VER" --notes "$NOTES")
+# the Homebrew Channel repository (gh-pages, GitHub Pages): the new version listed, where TVs in Developer Mode update from
+SITE="$(mktemp -d)"; trap 'git -C "$ROOT" worktree remove --force "$SITE" 2>/dev/null || true' EXIT
+git -C "$ROOT" fetch -q origin gh-pages && git -C "$ROOT" worktree add -q "$SITE" origin/gh-pages
+python3 "$ROOT/tools/hbrepo.py" "$SITE" "$VER" "$(shasum -a 256 "$IPK" | cut -d' ' -f1)"
+(cd "$SITE" && git add -A && git commit -q -m "Homebrew Channel repository: Cine $VER" && git push -q origin HEAD:gh-pages)

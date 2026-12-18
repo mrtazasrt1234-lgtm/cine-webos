@@ -28,7 +28,7 @@
 #endif
 
 #define UPD_GH "https://api.github.com/repos/mrtazasrt1234-lgtm/cine-webos/releases?per_page=8" /* Cine's own releases (tools/publish.sh) */
-#define UPD_MAN "cine://stremio-off/manifest" /* Cine: no Homebrew Channel listing, the GitHub releases only */
+#define UPD_MAN "https://mrtazasrt1234-lgtm.github.io/cine-webos/api/apps/com.cinechan.cine/manifest.json" /* Cine's Homebrew Channel listing (tools/hbrepo.py) */
 typedef struct { char ver[24], url[512], sha[72]; char notes[5][256]; int nnotes; } Rel;
 static struct {
   char cur[24], appinfo[1200]; int read; Rel avail; int has, state; char msg[240]; unsigned serial;
