@@ -6,6 +6,13 @@ your Cinemana account's Favorites, Watch Later, History and Continue Watching.
 It is a modified version of an open-source webOS media app (GPL-3.0). The interface, player and engine come from
 that app; Cinemana's catalogs, sign-in, links and subtitles replace its account and addon system.
 
+## Install and update with the Homebrew Channel
+
+1. Open the Homebrew Channel on the TV, then its settings, then **Repositories**.
+2. Add `https://mrtazasrt1234-lgtm.github.io/cine-webos/apps.json`.
+3. Cine appears in the Channel's list: install it, and update it there when a new version comes out
+   (Cine's Settings > About > Check for updates tells you when there is one).
+
 ## Install on an LG TV (Developer Mode)
 
 1. Download `com.cinechan.cine_<version>_arm.ipk` from [Releases](https://github.com/mrtazasrt1234-lgtm/cine-webos/releases).
@@ -13,7 +20,6 @@ that app; Cinemana's catalogs, sign-in, links and subtitles replace its account 
    in Developer Mode.
 3. Open Cine and sign in with your Cinemana account.
 
-Updates: Settings > About > Check for updates installs a newer release from this repository.
 
 ## Build
 
