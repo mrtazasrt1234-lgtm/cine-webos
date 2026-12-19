@@ -16,16 +16,16 @@
       "fullDescriptionUrl": "apps/com.cinechan.cine/full_description.html",
       "manifest": {
         "id": "com.cinechan.cine",
-        "version": "1.2.4",
+        "version": "1.2.5",
         "type": "native",
         "title": "Cine",
         "appDescription": "Cinemana on LG webOS: films, series and anime with Arabic subtitles and your Cinemana account.",
         "iconUri": "https://mrtazasrt1234-lgtm.github.io/cine-webos/icon.png",
         "sourceUrl": "https://github.com/mrtazasrt1234-lgtm/cine-webos",
         "rootRequired": false,
-        "ipkUrl": "https://github.com/mrtazasrt1234-lgtm/cine-webos/releases/download/v1.2.4/com.cinechan.cine_1.2.4_arm.ipk",
+        "ipkUrl": "https://github.com/mrtazasrt1234-lgtm/cine-webos/releases/download/v1.2.5/com.cinechan.cine_1.2.5_arm.ipk",
         "ipkHash": {
-          "sha256": "f3ec364ab660476fa9465d57544079d8e387b858abe74034b416259d25603781"
+          "sha256": "cc7fea4ae68f8f89a0d1eeb4fce61e601216791f0d7f2d7cc0a25df173e45afc"
         }
       }
     }
