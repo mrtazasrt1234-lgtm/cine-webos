@@ -1,6 +1,6 @@
 {
   "id": "com.cinechan.cine",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "vendor": "Cine",
   "type": "native",
   "main": "stremioorigin",
