@@ -13,5 +13,8 @@
   "Updates, releases and the source code": "التحديثات والإصدارات والشيفرة المصدرية",
   "Releases": "الإصدارات",
   "Source code": "الشيفرة المصدرية",
-  "Watch History": "سجل المشاهدة"
+  "Watch History": "سجل المشاهدة",
+  "Sync subtitles at the start": "مزامنة الترجمة عند البداية",
+  "Checks the subtitle's timing against another one when an episode begins": "يطابق توقيت الترجمة مع ترجمة ثانية عند بداية الحلقة",
+  "New episode": "حلقة جديدة"
 }

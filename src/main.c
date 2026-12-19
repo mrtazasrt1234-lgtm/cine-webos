@@ -296,7 +296,7 @@ int main(int argc, char **argv) {
     static GfxTarget screen; if (gfx_target_create(&screen, dw, dh)) gfx_set_screen_fbo(screen.fbo); else fprintf(stderr, "[start] no offscreen picture: the window stays hidden and blank\n"); }
 #endif
   /* data + the services */
-  crashrep_stage("network"); char p[1100]; snprintf(p, sizeof p, "%s/cacert.pem", plat_asset_dir()); net_init(p);
+  crashrep_stage("network"); char p[1100]; snprintf(p, sizeof p, "%s/cacert.pem", plat_asset_dir()); net_init(p); { const char *cg = getenv("SB_CINE_GET"); if (cg) { extern unsigned char *cine_answer(const char *, size_t *, int *); size_t n; int st; unsigned char *b = cine_answer(cg, &n, &st); printf("%d %s\n", st, b ? (char *)b : ""); free(b); exit(0); } } /* development (Cine): one cine:// answer printed */
 #ifdef SB_WEBOS
   cache_prune_start(40); /* the app partition is small and shared with every app's install */
 #else

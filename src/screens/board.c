@@ -828,7 +828,9 @@ static int desc_ready(Board *b, const char *d) { int st = b->kind == 0 ? style_s
   if (st == LY_UNFOLD) { int n; const char *f = desc_fit(d, 470, 4, 22, &n); return text_wrapped_ready(f, 470, n, 22, 400, 0); }
   { int px, n; float lh; const char *t; cl_desc_fit(d, cl_desc_room(b), &px, &lh, &n, &t); return text_wrapped_ready(t, HERO_W, n, px, 400, 0); } }
 /* an episode's "S2 E4" (a series' card in Continue Watching or Upcoming) */
-static void ep_tag(const Item *it, char *out, size_t cap) { out[0] = 0; if (live_type(it->type) || (!it->cw && it->airAt <= 0)) return; const char *c = strrchr(it->videoId, ':'); if (!c) return;
+static void ep_tag(const Item *it, char *out, size_t cap) { out[0] = 0; if (live_type(it->type) || (!it->cw && it->airAt <= 0)) return;
+  if (!strncmp(it->videoId, "cine:", 5)) { int se, ep; if (sb_cine_ep(it, &se, &ep)) snprintf(out, cap, "S%d E%d", se, ep); return; } /* Cine */
+  const char *c = strrchr(it->videoId, ':'); if (!c) return;
   int ep = atoi(c + 1); if ((!strncmp(it->videoId, "kitsu:", 6) || !strncmp(it->videoId, "mal:", 4) || !strncmp(it->videoId, "anilist:", 8)) && c > strchr(it->videoId, ':')) { if (ep > 0) snprintf(out, cap, "E%d", ep); return; } /* (an anime id, "kitsu:43806:7": no season, as its card says) */
   const char *p = c - 1; while (p > it->videoId && *p != ':') p--; if (*p == ':') snprintf(out, cap, "S%d E%d", atoi(p + 1), ep); }
 /* the title put in: its card, its place in its row, the line over its name (its row in capitals, an episode's number

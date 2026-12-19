@@ -56,7 +56,20 @@ static void replace_in(char *s, size_t cap, const char *from, const char *to) {
 
 /* ---- account ------------------------------------------------------------------------------ */
 int sb_init(void) { cine_keys_init(store_data_dir()); store_remove("cineSources"); store_remove("searchIn"); /* (other sources were tried and taken out again: Cine is Cinemana alone) */ cine_set_tokens(store_get("authKey", ""), store_get("cineRefresh", "")); return 1; } /* Cine: the account's tokens for core/cine.c */
-void sb_tokens_tick(void) { char a[4096], r[2048]; if (cine_take_renewed(a, sizeof a, r, sizeof r) && sb_signed_in()) { store_set("authKey", a); store_set("cineRefresh", r); store_flush(); } } /* (renewed on a worker: kept) */
+/* Cine: new episodes of the series the account follows (Cinemana's notifications, read only): every 30 minutes and once
+   a minute after the start, a message for those not seen before. The first look only learns them (no flood of old ones) */
+static void on_cine_notifs(int st, const unsigned char *b, size_t n, void *ud) {
+  (void)n; (void)ud; cJSON *j = st == 200 ? net_json(b) : NULL; const cJSON *items = js_arr(j, "items"), *x; if (!items) { net_json_free(j); return; }
+  cJSON *seen = store_node("cineNotifSeen"); int first = !cJSON_IsArray(seen); cJSON *keep = cJSON_CreateArray(); int fresh = 0; char msg[300] = "";
+  cJSON_ArrayForEach(x, items) { const char *id = js_str(x, "id", ""); if (!*id) continue; int known = 0; const cJSON *k; if (!first) cJSON_ArrayForEach(k, seen) if (cJSON_IsString(k) && !strcmp(k->valuestring, id)) known = 1;
+    cJSON_AddItemToArray(keep, cJSON_CreateString(id)); if (first || known) continue;
+    if (!fresh++) { int se = (int)js_num(x, "season", 0), ep = (int)js_num(x, "episode", 0);
+      if (ep) snprintf(msg, sizeof msg, "%s: %s · S%d:E%d", T("New episode"), js_str(x, "name", ""), se ? se : 1, ep); else snprintf(msg, sizeof msg, "%s: %s", T("New episode"), js_str(x, "name", "")); } }
+  if (fresh > 1) { size_t l = strlen(msg); snprintf(msg + l, sizeof msg - l, "  (+%d)", fresh - 1); }
+  if (fresh) { toast(msg, 6000, NULL); fprintf(stderr, "[cine] %d new episode notice(s)\n", fresh); }
+  store_set_node("cineNotifSeen", keep); store_flush(); net_json_free(j); }
+static void notifs_tick(void) { static Uint32 next; Uint32 t = SDL_GetTicks(); if (!next) next = t + 60000; if (t < next || !sb_signed_in()) return; next = t + 30 * 60000; net_get(CINE_BASE "/notifs.json", on_cine_notifs, NULL); }
+void sb_tokens_tick(void) { notifs_tick(); char a[4096], r[2048]; if (cine_take_renewed(a, sizeof a, r, sizeof r) && sb_signed_in()) { store_set("authKey", a); store_set("cineRefresh", r); store_flush(); } } /* (renewed on a worker: kept) */
 const char *sb_auth_key(void) { return store_get("authKey", NULL); }
 int sb_signed_in(void) { return sb_auth_key() != NULL; }
 /* the account's session ended elsewhere (a sign-out on the phone that signed this TV in, or any logout of the same
@@ -105,7 +118,7 @@ void sb_finish_login(const char *ak, SbCb cb, void *ud) {
   CbBox *x = calloc(1, sizeof *x); x->cb = cb; x->ud = ud;
   net_post_hdr_t(CINE_ACCT "userinfo/", "", NULL, h, 20000, on_user, x);
 }
-void sb_logout(void) { store_remove("cineRefresh"); store_remove("cineFullSync"); store_remove("cineHist"); cine_set_tokens("", ""); sb_forget_local(); } /* (Cinemana keeps no session to end: the tokens go) */
+void sb_logout(void) { store_remove("cineRefresh"); store_remove("cineFullSync"); store_remove("cineHist"); store_remove("cineNotifSeen"); cine_set_tokens("", ""); sb_forget_local(); } /* (Cinemana keeps no session to end: the tokens go) */
 static unsigned adGen; static int adGenOk; /* (see addon_gen) */
 void sb_forget_local(void) { profiles_account_leave(); /* (this account's profiles parked under its id, main in use: what follows is main's and the account's) */ if (scrobble_state() != TRAKT_OFF) scrobble_unlink(); tw_forget(); traktrows_forget(); store_remove("notifs"); /* (another account's new episodes and Trakt rows never show to the next one) */ /* (Trakt goes with the account: connected under it, never left for the next one) */ store_remove("authKey"); store_remove("user"); store_remove("addons"); store_remove("lib"); store_remove("streams"); store_flush(); lib_invalidate(); adGenOk = 0; }
 /* addons */
@@ -494,6 +507,10 @@ void sb_fmt_runtime(int mn, char *out, size_t cap) {
 typedef struct { char key[SB_ID + 32]; cJSON *meta; unsigned use, gen; } MetaEnt; /* gen: the addons' setup it came under */
 static MetaEnt metaMem[40]; static unsigned metaUse, metaVer = 1; /* metaVer: bumps whenever an entry comes or goes */
 static int meta_slot(const char *type, const char *id) { char k[SB_ID + 32]; snprintf(k, sizeof k, "%s_%s", type, id); unsigned g = addon_gen(); for (int i = 0; i < 40; i++) if (metaMem[i].meta && metaMem[i].gen == g && !strcmp(metaMem[i].key, k)) { metaMem[i].use = ++metaUse; return i; } return -1; }
+int sb_cine_ep(const Item *it, int *se, int *ep) { /* (Cinemana's ids carry no season or episode: "cine:653" is not S0 E653) */
+  if (strcmp(it->type, "series")) return 0; const cJSON *m = sb_meta_cached("series", it->id), *v; if (!m) return 0;
+  cJSON_ArrayForEach(v, js_arr(m, "videos")) if (!strcmp(js_str(v, "id", ""), it->videoId)) { *se = (int)js_num(v, "season", 0); *ep = (int)js_num(v, "episode", 0); return *ep > 0; }
+  return 0; }
 cJSON *sb_meta_cached(const char *type, const char *id) { int i = meta_slot(type, id); return i >= 0 ? metaMem[i].meta : NULL; }
 static void meta_put(const char *k, cJSON *m) { metaVer++; int slot = 0; unsigned old = 0xffffffffu; for (int i = 0; i < 40; i++) { if (!metaMem[i].meta) { slot = i; break; } if (metaMem[i].use < old) { old = metaMem[i].use; slot = i; } }
   if (metaMem[slot].meta) cJSON_Delete(metaMem[slot].meta); copy_str(metaMem[slot].key, sizeof metaMem[slot].key, k); metaMem[slot].meta = m; metaMem[slot].use = ++metaUse; metaMem[slot].gen = addon_gen(); }

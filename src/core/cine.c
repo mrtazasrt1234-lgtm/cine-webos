@@ -73,6 +73,10 @@ static const char *about_of(const cJSON *v) { const char *a = s_(v, "ar_content"
 #define IMG_HOST "https://cnth2.shabakaty.cc/"
 static const char *img(const cJSON *o, const char *k, char *buf, size_t cap) { /* some answers give the picture's path alone (as Cinemana 2's imgUrl) */
   const char *v = s_(o, k); if (!*v || !strncmp(v, "http", 4)) return v; snprintf(buf, cap, IMG_HOST "%s", v[0] == '/' ? v + 1 : v); return buf; }
+static int dubbed(const cJSON *v) { const char *k[] = { "ar_title", "en_title", "other_title" }; /* Cinemana names its dubbed versions so ("... مدبلج") */
+  for (int i = 0; i < 3; i++) { const char *t = s_(v, k[i]); if (strstr(t, "\xd9\x85\xd8\xaf\xd8\xa8\xd9\x84\xd8\xac") || strcasestr(t, "dubbed")) return 1; }
+  const cJSON *c; cJSON_ArrayForEach(c, js_arr(v, "categories")) if (strcasestr(s_(c, "en_title"), "dubbed") || strstr(s_(c, "ar_title"), "\xd9\x85\xd8\xaf\xd8\xa8\xd9\x84\xd8\xac")) return 1; /* (or its "Arabic dubbed" category) */
+  return 0; }
 static int is_series(const cJSON *v) { return !strcmp(s_(v, "kind"), "2"); }
 
 /* one title as a catalog's meta preview (full: the title page's extra fields too) */
@@ -80,7 +84,10 @@ static cJSON *meta_of(const cJSON *v, int full) {
   cJSON *m = cJSON_CreateObject(); char id[64], tt[24], u[256]; const char *root = s_(v, "rootSeries");
   snprintf(id, sizeof id, "cine:%s", *root && strcmp(root, "0") ? root : s_(v, "nb")); /* (an episode in a list opens its show) */
   cJSON_AddStringToObject(m, "id", id); cJSON_AddStringToObject(m, "type", is_series(v) ? "series" : "movie");
-  cJSON_AddStringToObject(m, "name", title_of(v));
+  if (dubbed(v)) { char nm[300]; snprintf(nm, sizeof nm, "%s", title_of(v)); char *w = strstr(nm, "\xd9\x85\xd8\xaf\xd8\xa8\xd9\x84\xd8\xac"); if (!w) w = strcasestr(nm, "dubbed"); /* the word taken out of the name, said once at its end */
+    if (w) { char *z = w + (strncasecmp(w, "dubbed", 6) ? 10 : 6); memmove(w, z, strlen(z) + 1); } size_t L = strlen(nm); while (L && strchr(" -()|:", nm[L - 1])) nm[--L] = 0;
+    char out[340]; snprintf(out, sizeof out, "%s \xc2\xb7 %s", nm, "\xd9\x85\xd8\xaf\xd8\xa8\xd9\x84\xd8\xac"); /* (in Arabic whatever the language: the user's ask) */ cJSON_AddStringToObject(m, "name", out); }
+  else cJSON_AddStringToObject(m, "name", title_of(v));
   char b1[1024], b2[1024]; const char *pm = img(v, "imgMediumThumbObjUrl", b1, sizeof b1), *pb = img(v, "imgObjUrl", b2, sizeof b2); cJSON_AddStringToObject(m, "poster", *pb && !strstr(pb, "cover") ? pb : *pm ? pm : pb); /* the full poster (1000x1500): the medium one (293x439) is smaller than a card; a banner's big picture is a wide cover, its poster the medium one */
   imdb_of(v, tt, sizeof tt);
   if (strstr(pb, "cover")) cJSON_AddStringToObject(m, "background", pb); /* (a banner's wide picture) */
@@ -89,7 +96,7 @@ static cJSON *meta_of(const cJSON *v, int full) {
   if (*tt) { snprintf(u, sizeof u, "https://images.metahub.space/logo/medium/%s/img", tt); cJSON_AddStringToObject(m, "logo", u); cJSON_AddStringToObject(m, "imdb_id", tt); }
   cJSON_AddStringToObject(m, "description", about_of(v));
   cJSON_AddStringToObject(m, "releaseInfo", s_(v, "year")); if (*s_(v, "stars") && strcmp(s_(v, "stars"), "0")) cJSON_AddStringToObject(m, "imdbRating", s_(v, "stars"));
-  const cJSON *cats = js_arr(v, "categories"), *c; if (cats) { cJSON *g = cJSON_AddArrayToObject(m, "genres"); cJSON_ArrayForEach(c, cats) { const char *n = ar() && *s_(c, "ar_title") ? s_(c, "ar_title") : s_(c, "en_title"); if (*n) cJSON_AddItemToArray(g, cJSON_CreateString(n)); } }
+  const cJSON *cats = js_arr(v, "categories"), *c; if (cats || dubbed(v)) { cJSON *g = cJSON_AddArrayToObject(m, "genres"); if (dubbed(v)) cJSON_AddItemToArray(g, cJSON_CreateString("\xd9\x85\xd8\xaf\xd8\xa8\xd9\x84\xd8\xac")); /* (first on the title page) */ cJSON_ArrayForEach(c, cats) { const char *n = ar() && *s_(c, "ar_title") ? s_(c, "ar_title") : s_(c, "en_title"); if (*n) cJSON_AddItemToArray(g, cJSON_CreateString(n)); } }
   if (!full) return m;
   double d = js_numstr(v, "duration", 0); if (d > 60) { snprintf(u, sizeof u, "%d min", (int)(d / 60 + 0.5)); cJSON_AddStringToObject(m, "runtime", u); }
   const char *yt = strstr(s_(v, "trailer"), "v="); if (!yt) yt = strstr(s_(v, "trailer"), "youtu.be/") ? strstr(s_(v, "trailer"), "youtu.be/") + 7 : NULL;
@@ -182,33 +189,54 @@ static const char *best_art(const cJSON *list, const char *lang, int png) { cons
     int sc = (lang && !strcmp(l, lang) ? 3 : !strcmp(l, "en") ? 2 : !*l ? (png ? 1 : 3) : 0) * 1000 + (int)(js_num(x, "vote_average", 0) * 10) + (png && strstr(f, ".png") ? 500 : 0);
     if (sc >= 1000 && sc > bs) { bs = sc; best = x; } }
   return best ? js_str(best, "file_path", NULL) : NULL; }
-static void tmdb_art(cJSON *m, const cJSON *v) {
-  char tt[24], p[600], e[400]; int ser = is_series(v), tid = 0; const char *kind = ser ? "tv" : "movie"; imdb_of(v, tt, sizeof tt); cJSON *j;
+/* the title's TMDB side, on a thread of its own while Cinemana's episode list comes (a page in about half the time):
+   its id (by the IMDb id, else the name and year), logo and backdrop in one call, and for a series every season's
+   episode names and pictures, the seasons asked side by side. Names TMDB has no Arabic for ("الحلقة 3") in English */
+typedef struct { const cJSON *v; char logo[400], bd[400]; cJSON *eps; int tid, tv; } Art; /* tid: TMDB's id (for Trakt where there is no IMDb id) */ /* eps: {"s:e": {"n": name, "s": picture}} */
+static int placeholder(const char *n) { return !n || !*n || !strncmp(n, "Episode ", 8) || !strncmp(n, "\xd8\xa7\xd9\x84\xd8\xad\xd9\x84\xd9\x82\xd8\xa9", 12); } /* (empty, "Episode N", "الحلقة N") */
+static void *art_run(void *a) {
+  Art *x = a; const cJSON *v = x->v; char tt[24], p[600], e[400]; int ser = is_series(v), tid = 0; const char *kind = ser ? "tv" : "movie"; imdb_of(v, tt, sizeof tt); cJSON *j;
   if (*tt) { snprintf(p, sizeof p, "/find/%s?external_source=imdb_id", tt); j = tget(p); const cJSON *r = cJSON_GetArrayItem(js_arr(j, ser ? "tv_results" : "movie_results"), 0);
     if (!r) { r = cJSON_GetArrayItem(js_arr(j, ser ? "movie_results" : "tv_results"), 0); if (r) kind = ser ? "movie" : "tv"; } tid = (int)js_num(r, "id", 0); cJSON_Delete(j); }
   if (!tid && *s_(v, "en_title")) { enc(s_(v, "en_title"), e, sizeof e); snprintf(p, sizeof p, "/search/%s?query=%s&%s=%s", kind, e, ser ? "first_air_date_year" : "year", s_(v, "year"));
     j = tget(p); tid = (int)js_num(cJSON_GetArrayItem(js_arr(j, "results"), 0), "id", 0); cJSON_Delete(j); }
-  if (!tid) return;
-  const char *lang = ar() ? "ar" : "en"; snprintf(p, sizeof p, "/%s/%d/images?include_image_language=%s,en,null", kind, tid, lang); j = tget(p); char u[400];
-  const char *lg = best_art(js_arr(j, "logos"), lang, 1); if (lg) { snprintf(u, sizeof u, "https://image.tmdb.org/t/p/original%s", lg); cJSON_DeleteItemFromObject(m, "logo"); cJSON_AddStringToObject(m, "logo", u); }
-  const char *bd = best_art(js_arr(j, "backdrops"), NULL, 0); const char *cur = js_str(m, "background", "");
-  if (bd && !strstr(cur, "metahub") && !strstr(cur, "cover")) { snprintf(u, sizeof u, "https://image.tmdb.org/t/p/original%s", bd); cJSON_DeleteItemFromObject(m, "background"); cJSON_AddStringToObject(m, "background", u); }
-  fprintf(stderr, "[cine] art from TMDB: %s%s\n", lg ? "logo" : "no logo", bd ? ", backdrop" : "");
-  cJSON_Delete(j); }
+  if (!tid) return NULL; x->tid = tid; x->tv = !strcmp(kind, "tv");
+  /* one call: the pictures, and for a series seasons 1-19 with their episodes (TMDB's limit is 20 appended; a season that is not there is left out) */
+  const char *lang = ar() ? "ar" : "en"; char ap[200] = "images"; int tv = !strcmp(kind, "tv"); if (tv) for (int i = 1; i <= 19; i++) { size_t l = strlen(ap); snprintf(ap + l, sizeof ap - l, ",season/%d", i); }
+  snprintf(p, sizeof p, "/%s/%d?language=%s&append_to_response=%s&include_image_language=%s,en,null", kind, tid, lang, ap, lang); j = tget(p);
+  const char *lg = best_art(js_arr(js_obj(j, "images"), "logos"), lang, 1), *bd = best_art(js_arr(js_obj(j, "images"), "backdrops"), NULL, 0);
+  if (lg) snprintf(x->logo, sizeof x->logo, "https://image.tmdb.org/t/p/original%s", lg); if (bd) snprintf(x->bd, sizeof x->bd, "https://image.tmdb.org/t/p/original%s", bd);
+  if (tv) { x->eps = cJSON_CreateObject(); int need = 0; cJSON *en = NULL;
+    for (int pass = 0; pass < 2; pass++) { if (pass && (!need || !ar())) break; /* the English names, in one more call, only where Arabic ones are missing */
+      if (pass) { snprintf(ap, sizeof ap, "season/1"); for (int i = 2; i <= 19; i++) { size_t l = strlen(ap); snprintf(ap + l, sizeof ap - l, ",season/%d", i); } snprintf(p, sizeof p, "/tv/%d?language=en&append_to_response=%s", tid, ap); en = tget(p); }
+      for (int sn = 1; sn <= 19; sn++) { char sk[16]; snprintf(sk, sizeof sk, "season/%d", sn); const cJSON *ep;
+        cJSON_ArrayForEach(ep, js_arr(cJSON_GetObjectItemCaseSensitive(pass ? en : j, sk), "episodes")) { char k[24], u[300]; snprintf(k, sizeof k, "%d:%d", sn, (int)js_num(ep, "episode_number", 0)); const char *nm = js_str(ep, "name", "");
+          cJSON *o = cJSON_GetObjectItemCaseSensitive(x->eps, k);
+          if (!o) { o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "n", nm); if (*js_str(ep, "still_path", "")) { snprintf(u, sizeof u, "https://image.tmdb.org/t/p/w780%s", js_str(ep, "still_path", "")); cJSON_AddStringToObject(o, "s", u); } cJSON_AddItemToObject(x->eps, k, o); if (placeholder(nm)) need = 1; }
+          else if (pass && placeholder(js_str(o, "n", "")) && !placeholder(nm)) cJSON_ReplaceItemInObject(o, "n", cJSON_CreateString(nm)); } } }
+    cJSON_Delete(en); }
+  cJSON_Delete(j); return NULL; }
 static cJSON *meta(const char *id) {
   char p[96]; snprintf(p, sizeof p, "allVideoInfo/id/%s", nb_of(id)); cJSON *v = get(p); if (!js_str(v, "nb", NULL)) { cJSON_Delete(v); return NULL; }
   const char *root = s_(v, "rootSeries"); if (*root && strcmp(root, "0") && strcmp(root, nb_of(id))) { snprintf(p, sizeof p, "allVideoInfo/id/%s", root); cJSON *r = get(p); if (js_str(r, "nb", NULL)) { cJSON_Delete(v); v = r; } else cJSON_Delete(r); }
-  cJSON *m = meta_of(v, 1); tmdb_art(m, v);
-  if (is_series(v)) { snprintf(p, sizeof p, "videoSeason/id/%s", s_(v, "nb")); cJSON *eps = get(p), *e; cJSON *vids = cJSON_AddArrayToObject(m, "videos");
-    if (cJSON_IsArray(eps)) cJSON_ArrayForEach(e, eps) { cJSON *x = cJSON_CreateObject(); char vid[48], t[96], rel[40]; int ep = atoi(s_(e, "episodeNummer"));
+  cJSON *m = meta_of(v, 1); Art art; memset(&art, 0, sizeof art); art.v = v; pthread_t at; int th = !pthread_create(&at, NULL, art_run, &art); if (!th) art_run(&art);
+  cJSON *eps = NULL; if (is_series(v)) { snprintf(p, sizeof p, "videoSeason/id/%s", s_(v, "nb")); eps = get(p); } /* (meanwhile: Cinemana's episodes) */
+  if (th) pthread_join(at, NULL);
+  if (art.logo[0]) { cJSON_DeleteItemFromObject(m, "logo"); cJSON_AddStringToObject(m, "logo", art.logo); }
+  { const char *cur = js_str(m, "background", ""); if (art.bd[0] && !strstr(cur, "metahub") && !strstr(cur, "cover")) { cJSON_DeleteItemFromObject(m, "background"); cJSON_AddStringToObject(m, "background", art.bd); } }
+  if (art.tid && !*js_str(m, "imdb_id", "")) cJSON_AddNumberToObject(m, "tmdb_id", art.tid); /* (Trakt: the title by TMDB's id) */
+  fprintf(stderr, "[cine] art from TMDB: %s%s, %d episode names\n", art.logo[0] ? "logo" : "no logo", art.bd[0] ? ", backdrop" : "", art.eps ? cJSON_GetArraySize(art.eps) : 0);
+  if (is_series(v)) { cJSON *e, *vids = cJSON_AddArrayToObject(m, "videos");
+    if (cJSON_IsArray(eps)) cJSON_ArrayForEach(e, eps) { cJSON *x = cJSON_CreateObject(); char vid[48], t[256], rel[40], k[24]; int ep = atoi(s_(e, "episodeNummer")), se = atoi(s_(e, "season"));
+      snprintf(k, sizeof k, "%d:%d", se, ep); const cJSON *tm = cJSON_GetObjectItemCaseSensitive(art.eps, k); const char *nm = js_str(tm, "n", "");
       snprintf(vid, sizeof vid, "cine:%s", s_(e, "nb")); cJSON_AddStringToObject(x, "id", vid);
-      snprintf(t, sizeof t, ar() ? "الحلقة %d" : "Episode %d", ep); cJSON_AddStringToObject(x, "title", t); cJSON_AddStringToObject(x, "name", t);
-      cJSON_AddNumberToObject(x, "season", atoi(s_(e, "season"))); cJSON_AddNumberToObject(x, "episode", ep);
+      if (!placeholder(nm)) snprintf(t, sizeof t, "%s", nm); else snprintf(t, sizeof t, ar() ? "الحلقة %d" : "Episode %d", ep); /* (TMDB's name for it, else its number) */
+      cJSON_AddStringToObject(x, "title", t); cJSON_AddStringToObject(x, "name", t);
+      cJSON_AddNumberToObject(x, "season", se); cJSON_AddNumberToObject(x, "episode", ep);
       if (*s_(e, "mDate")) { snprintf(rel, sizeof rel, "%.10sT00:00:00.000Z", s_(e, "mDate")); cJSON_AddStringToObject(x, "released", rel); }
-      { char tb[1024]; const char *th = img(e, "imgObjUrl", tb, sizeof tb); if (*th) cJSON_AddStringToObject(x, "thumbnail", th); }
-      cJSON_AddItemToArray(vids, x); }
-    cJSON_Delete(eps); }
-  cJSON_Delete(v); cJSON *o = cJSON_CreateObject(); cJSON_AddItemToObject(o, "meta", m); return o;
+      { char tb[1024]; const char *th2 = *js_str(tm, "s", "") ? js_str(tm, "s", "") : img(e, "imgObjUrl", tb, sizeof tb); if (*th2) cJSON_AddStringToObject(x, "thumbnail", th2); } /* (the episode's own picture where TMDB has one) */
+      cJSON_AddItemToArray(vids, x); } }
+  cJSON_Delete(eps); cJSON_Delete(art.eps); cJSON_Delete(v); cJSON *o = cJSON_CreateObject(); cJSON_AddItemToObject(o, "meta", m); return o;
 }
 
 static int res_of(const cJSON *f) { return atoi(s_(f, "resolution")); }
@@ -312,6 +340,22 @@ unsigned char *cine_answer(const char *url, size_t *len, int *status) {
   else if (!strncmp(p, "/history.json", 13)) { /* the account's Watch History (kind 1), every page or the newest ?pages=N: the Library's In progress */
     char q[32] = "", pv[8] = ""; if (strchr(p, '?')) snprintf(q, sizeof q, "%s", strchr(p, '?') + 1); extra_get(q, "pages", pv, sizeof pv);
     if (signed_in()) { cJSON *j = uget_all(1, 0, *pv ? atoi(pv) : 600); o = metas_from(j); cJSON_Delete(j); } }
+  else if (!strncmp(p, "/skips/", 7)) { /* /skips/<nb>.json: Cinemana's own intro and credits marks, as the player's skip sources answer ({"found", "intro", "outro"}) */
+    char nb[32]; snprintf(nb, sizeof nb, "%.*s", (int)strcspn(p + 7, ".?"), p + 7); char q[96]; snprintf(q, sizeof q, "allVideoInfo/id/%s", nb); cJSON *v = get(q);
+    double dur = js_numstr(v, "duration", 0), is = -1, ie = 0, os = -1, oe = 0; const cJSON *sk = js_arr(v, "introSkipping"), *x;
+    cJSON_ArrayForEach(x, sk) { double a = js_numstr(x, "start", -1), b = js_numstr(x, "end", -1); if (a < 0 || b <= a) continue;
+      if (is < 0 && (!dur || a < dur * 0.5)) { is = a; ie = b; } else if (os < 0 && dur && a > dur * 0.6) { os = a; oe = b; } }
+    o = cJSON_CreateObject(); cJSON_AddBoolToObject(o, "found", is >= 0 || os >= 0);
+    if (is >= 0) { cJSON *a = cJSON_AddObjectToObject(o, "intro"); cJSON_AddNumberToObject(a, "start_sec", is); cJSON_AddNumberToObject(a, "end_sec", ie); }
+    if (os >= 0) { cJSON *a = cJSON_AddObjectToObject(o, "outro"); cJSON_AddNumberToObject(a, "start_sec", os); cJSON_AddNumberToObject(a, "end_sec", oe); }
+    cJSON_Delete(v); }
+  else if (!strncmp(p, "/notifs.json", 12)) { /* the account's notifications (new episodes of the series it follows): read only, never marked read */
+    cJSON *j = signed_in() ? uget("get_notifications", "count=30") : NULL; const cJSON *x;
+    if (j) { o = cJSON_CreateObject(); cJSON *l = cJSON_AddArrayToObject(o, "items");
+      cJSON_ArrayForEach(x, js_arr(j, "notifications")) { cJSON *it = cJSON_CreateObject(); cJSON *mm = meta_of(x, 0);
+        cJSON_AddStringToObject(it, "id", s_(x, "id")); cJSON_AddStringToObject(it, "show", js_str(mm, "id", "")); cJSON_AddStringToObject(it, "name", js_str(mm, "name", ""));
+        cJSON_AddNumberToObject(it, "season", atoi(s_(x, "season"))); cJSON_AddNumberToObject(it, "episode", atoi(s_(x, "episodeNummer"))); cJSON_Delete(mm); cJSON_AddItemToArray(l, it); }
+      cJSON_Delete(j); } }
   else if (!strncmp(p, "/user/", 6)) { /* /user/add|remove?kind=K&id=NB: one change to the account's lists */
     char kind[8], nb[32], q[200], form[96]; snprintf(q, sizeof q, "%s", strchr(p, '?') ? strchr(p, '?') + 1 : ""); extra_get(q, "kind", kind, sizeof kind); extra_get(q, "id", nb, sizeof nb);
     snprintf(form, sizeof form, "kind=%s&videoId=%s", kind, nb_of(nb)); cJSON *j = *kind && *nb ? uget(!strncmp(p + 6, "add", 3) ? "addToHistory" : "removeFromHistory", form) : NULL;
