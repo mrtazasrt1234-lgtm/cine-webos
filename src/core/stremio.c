@@ -515,7 +515,7 @@ cJSON *sb_meta_cached(const char *type, const char *id) { int i = meta_slot(type
 static void meta_put(const char *k, cJSON *m) { metaVer++; int slot = 0; unsigned old = 0xffffffffu; for (int i = 0; i < 40; i++) { if (!metaMem[i].meta) { slot = i; break; } if (metaMem[i].use < old) { old = metaMem[i].use; slot = i; } }
   if (metaMem[slot].meta) cJSON_Delete(metaMem[slot].meta); copy_str(metaMem[slot].key, sizeof metaMem[slot].key, k); metaMem[slot].meta = m; metaMem[slot].use = ++metaUse; metaMem[slot].gen = addon_gen(); }
 /* a title page's disk copy: under the addons' setup too */
-static void meta_ck(char *out, size_t cap, const char *key) { snprintf(out, cap, "meta%08x:%s", addon_gen(), key); }
+static void meta_ck(char *out, size_t cap, const char *key) { snprintf(out, cap, "meta2%08x:%s", addon_gen(), key); } /* (meta2: Cine 1.2.6, pages saved before episode names are not shown) */
 #define META_BASES 8
 #define META_RESCUE_MS 5000 /* an addon a worker has been on this long is taken for stuck */
 /* The addons are asked in turn as before, and the first answer is the one the caller gets (once). For an IMDb id
